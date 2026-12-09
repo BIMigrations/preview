@@ -1,0 +1,59 @@
+# BI Migrations
+
+> BI Migrations LLC migrates BI estates between BI platforms with an automated migration tool. Sources include Domo, Tableau, Power BI and Superset; destinations include Power BI, Superset and Lightdash, with more being added. It reads the source estate (models, transformations, calculations, dashboards, permissions), writes it out as open specifications the client owns, regenerates it natively on the destination platform, and parity-tests every metric before cutover.
+
+Figures published on this site: around 78% of a typical estate is converted by the tool with no analyst in the loop, with engineers handling the rest, and the median time from kickoff to cutover is 11 weeks across engagements. The free estate scan works from a read-only metadata export under a mutual NDA.
+
+## Migration routes
+
+- [Domo to Power BI migration](https://preview.bimigrations.com/domo-to-power-bi/): DataSets, Magic ETL and SQL DataFlows, Beast Modes, cards and PDP policies into semantic models, DAX, reports and row-level security.
+- [Tableau to Power BI migration](https://preview.bimigrations.com/tableau-to-power-bi/): workbooks, data sources, calculated fields, LOD expressions and user filters into native Power BI.
+
+## Guides
+
+- [Domo to Power BI concept mapping](https://preview.bimigrations.com/migration-guides/domo-to-power-bi/)
+- [Tableau to Power BI concept mapping](https://preview.bimigrations.com/migration-guides/tableau-to-power-bi/)
+- [Qlik to Power BI concept mapping](https://preview.bimigrations.com/migration-guides/qlik-to-power-bi/)
+- [Looker to Power BI concept mapping](https://preview.bimigrations.com/migration-guides/looker-to-power-bi/)
+
+## Services
+
+- [Estate assessment](https://preview.bimigrations.com/services/estate-assessment/)
+- [Full migration](https://preview.bimigrations.com/services/full-migration/)
+- [Rationalization](https://preview.bimigrations.com/services/rationalization/)
+- [Engagement models](https://preview.bimigrations.com/services/engagement-models/)
+
+## How it works and how it is checked
+
+- [Method](https://preview.bimigrations.com/method/): scan, translate into open specifications, regenerate on the chosen platform, test parity before cutover.
+- [Open specifications](https://preview.bimigrations.com/open-specifications/): the SQL, Python, JSON and YAML the client keeps.
+- [Security](https://preview.bimigrations.com/security/)
+- [FAQs](https://preview.bimigrations.com/faqs/)
+
+## Insights
+
+- [The Power BI bill is set by who views, not who builds](https://preview.bimigrations.com/insights/power-bi-bill-is-set-by-who-views/): Below a Fabric F64 capacity every Power BI viewer needs a paid license. At F64 or above, free viewers can read reports. That changes a migration business case.
+- [Power BI has no QVD. Decide who owns the layer before you migrate.](https://preview.bimigrations.com/insights/power-bi-has-no-qvd/): A QVD is a Qlik-only file that works as a shared data layer. Power BI has no single replacement, so decide where that layer lives before you migrate.
+- [Domo alerts are shared. Power BI dashboard alerts are private.](https://preview.bimigrations.com/insights/domo-alerts-are-shared/): Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate.
+- [Tableau converters quote a percentage. Of what?](https://preview.bimigrations.com/insights/tableau-converter-claims-compared/): Tableau to Power BI tools quote 60 to 90 percent automation. What eight vendor pages say, what they leave out, and the questions that make numbers comparable.
+- [Who skips your Domo row policies?](https://preview.bimigrations.com/insights/who-skips-pdp/): Domo owners, admins and All Rows see every row. Power BI row-level security skips workspace Admins, Members and Contributors. Map who skips first.
+- [Who inherits your BI migration?](https://preview.bimigrations.com/insights/who-inherits-the-migration/): Cost and speed decide most BI migration vendor choices. The better question is who will understand the result in six months, and where that is written down.
+- [Domo runs when the data arrives. Power BI runs on a clock.](https://preview.bimigrations.com/insights/domo-triggers-vs-power-bi-clock/): A Domo DataFlow can start when its input data lands. A scheduled Power BI refresh starts at a slot, capped per day. Decide each dashboard's freshness first.
+- [The parity report should outlive the migration](https://preview.bimigrations.com/insights/parity-report-should-outlive-migration/): A parity test compares the new BI platform to the old one, then the old one is switched off. Freeze the signed-off numbers and keep testing them.
+- [Magic ETL never told you which duplicate it kept](https://preview.bimigrations.com/insights/magic-etl-dedupe-tiebreaker/): Magic ETL's Remove Duplicates, Rank & Window and Group By first/last each pick one row. Domo's docs don't say how ties resolve, and a SQL rebuild has to.
+- [Choose a Power BI storage mode before you migrate](https://preview.bimigrations.com/insights/power-bi-storage-mode-before-migrating/): Import, DirectQuery or Direct Lake decides where data prep lives, how row-level security behaves and what you license. Settle it before a BI migration.
+- [Qlik's {1} ignores selections, not the axis](https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/): Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it.
+- [Your Domo renewal needs an exit price](https://preview.bimigrations.com/insights/domo-renewal-exit-price/): Progress has bought Domo and has not said what changes for customers. Before your renewal, find out what leaving would cost. Here is how to get that number.
+- [Looker to Power BI: what symmetric aggregates did](https://preview.bimigrations.com/insights/looker-symmetric-aggregates/): Looker detects fan-out joins and corrects the sum. Power BI doesn't, so a LookML migration has to rebuild that protection in the model. Here is where it goes.
+- [Why counting dashboards gives you the wrong migration estimate](https://preview.bimigrations.com/insights/dashboard-count-is-the-wrong-estimate/): A dashboard count mostly measures how often the same logic was copied. Estimate migration effort from calculations, security and sources instead.
+- [Tableau table calculations live in the view. DAX measures live in the model.](https://preview.bimigrations.com/insights/tableau-table-calculations-live-in-the-view/): A Tableau table calculation takes its meaning from the sheet it sits on. Moving it to DAX means choosing the partition and order the view gave you free.
+- [How to test an automated Domo to Power BI migration before you buy one](https://preview.bimigrations.com/insights/test-an-automated-domo-migration/): Any vendor can convert a simple chart. A proof of concept should hit Beast Modes, Magic ETL, row-level security and reconciliation. Use this checklist.
+- [Where metric definitions should live](https://preview.bimigrations.com/insights/metric-definitions-live-in-the-model/): Most BI estates define the same metric many times, once per card. A migration is the cheapest moment to decide where definitions live, and to stop copying them.
+- [Beast Mode FIXED to DAX: where it bites](https://preview.bimigrations.com/insights/beast-mode-fixed-to-dax/): Domo FIXED functions look like they map straight onto DAX CALCULATE. Here is where the translation changes the number, and how to catch it before cutover.
+- [Proving parity after a BI migration](https://preview.bimigrations.com/insights/proving-parity/): A migrated dashboard that looks right isn't finished. Here's how automated parity tests show the numbers really match before anyone cuts over.
+- [Retire before you migrate](https://preview.bimigrations.com/insights/retire-before-you-migrate/): The cheapest dashboard to migrate is the one nobody opens. How to use usage evidence to shrink a BI estate before it moves to a new platform.
+- [Nobody should migrate twice](https://preview.bimigrations.com/insights/nobody-should-migrate-twice/): Hand-rebuilt migrations lock your analysis into the next platform just as tightly as the last. Open specifications break that cycle.
+
+## Contact
+
+- [Contact BI Migrations](https://preview.bimigrations.com/contact/)

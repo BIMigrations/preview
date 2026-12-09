@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796818343">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Domo to Power BI Mapping: Beast Modes to DAX | BI Migrations</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Domo to Power BI Mapping: Beast Modes to DAX" />
+<meta name="author" content="BI Migrations" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="How Domo DataSets, DataFlows, Beast Modes, cards and PDP policies map onto Power BI concepts, and the places a migration needs the most care." />
+<meta name="twitter:description" property="og:description" content="How Domo DataSets, DataFlows, Beast Modes, cards and PDP policies map onto Power BI concepts, and the places a migration needs the most care." />
+<link rel="canonical" href="https://preview.bimigrations.com/migration-guides/domo-to-power-bi/" />
+<meta property="og:url" content="https://preview.bimigrations.com/migration-guides/domo-to-power-bi/" />
+<meta property="og:site_name" content="BI Migrations" />
+<meta property="og:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T17:42:23+05:30" />
+<meta property="article:modified_time" content="2026-12-09T17:42:23+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta name="twitter:title" content="Domo to Power BI Mapping: Beast Modes to DAX" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@BI Migrations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"BI Migrations","url":"https://bimigrations.com"},"dateModified":"2026-12-09T17:42:23+05:30","datePublished":"2026-12-09T17:42:23+05:30","description":"How Domo DataSets, DataFlows, Beast Modes, cards and PDP policies map onto Power BI concepts, and the places a migration needs the most care.","headline":"Domo to Power BI Mapping: Beast Modes to DAX","image":"https://preview.bimigrations.com/assets/img/og/default.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://preview.bimigrations.com/migration-guides/domo-to-power-bi/"},"url":"https://preview.bimigrations.com/migration-guides/domo-to-power-bi/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://preview.bimigrations.com/feed.xml" title="BI Migrations" />
+  <meta name="robots" content="noindex, nofollow">
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"BI Migrations","item":"https://preview.bimigrations.com/"},{"@type":"ListItem","position":2,"name":"Migration guides","item":"https://preview.bimigrations.com/migration-guides/"},{"@type":"ListItem","position":3,"name":"Domo to Power BI mapping","item":"https://preview.bimigrations.com/migration-guides/domo-to-power-bi/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a Domo DataSet become in Power BI?","acceptedAnswer":{"@type":"Answer","text":"A table in a semantic model. Several related DataSets usually become one model with relationships, and a Domo card becomes a report visual. Power BI centers on the semantic model shared by many reports, so a good migration reshapes the estate around the model instead of copying cards one by one."}},{"@type":"Question","name":"How do Beast Modes translate to DAX?","acceptedAnswer":{"@type":"Answer","text":"An aggregate Beast Mode becomes a DAX measure, and a row-level Beast Mode becomes a calculated column or, better, a column computed upstream. A formula that looks identical can give a different answer, because a Beast Mode is evaluated in the context of one card and a DAX measure in the model’s filter context. Parity-test every translated Beast Mode against the original card."}},{"@type":"Question","name":"What replaces a Domo FIXED function in DAX?","acceptedAnswer":{"@type":"Answer","text":"Nothing matches directly. Domo’s FIXED has four filter behaviors: a bare FIXED (BY ...) keeps every filter, FILTER NONE applies none, FILTER ALLOW applies only the fields you name, and FILTER DENY applies all except the fields you name. ALLEXCEPT and ALLSELECTED in DAX match none of the four exactly. For each FIXED Beast Mode, write down which behavior it had, then test with a filter on one dimension at a time."}},{"@type":"Question","name":"How do Domo PDP policies map to Power BI row-level security?","acceptedAnswer":{"@type":"Answer","text":"Each Domo policy becomes a row-level security role, and a policy with two values becomes one role whose expression requires both. Domo treats separate policies as OR logic, and Power BI roles are additive. RLS restricts only workspace Viewers, so an All Rows member needs a decision, not a port. RLS also can’t hide columns, which takes object-level security."}},{"@type":"Question","name":"What happens to Magic ETL flows?","acceptedAnswer":{"@type":"Answer","text":"Heavy transformations belong upstream of the model, in warehouse SQL pipelines or Power Query. Dedupe steps need care: Remove Duplicates, Rank &amp; Window and Group By all keep one row, and Domo’s documentation does not say how ties resolve. Write the tiebreaker down before the flow is rebuilt as SQL."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Domo to Power BI Mapping: Beast Modes to DAX","description":"How Domo DataSets, DataFlows, Beast Modes, cards and PDP policies map onto Power BI concepts, and the places a migration needs the most care.","url":"https://preview.bimigrations.com/migration-guides/domo-to-power-bi/","about":[{"@type":"SoftwareApplication","name":"Domo"},{"@type":"SoftwareApplication","name":"Power BI"}],"publisher":{"@type":"Organization","@id":"https://preview.bimigrations.com/#organization","name":"BI Migrations"}}
+</script>
+
+  <script>
+    // Set theme before paint to avoid a flash. The preference is shared with
+    // the dashboard app (same origin): "bi-migrations-theme" holds
+    // 'light' | 'dark' | 'system' — 'system' (the dashboard's follow-the-OS
+    // choice) and an unset value both follow prefers-color-scheme here. The
+    // old site-only key ('theme') is read as a one-time fallback for choices
+    // made before the shared key existed.
+    (function () {
+      var t = 'light';
+      try {
+        var pref = localStorage.getItem('bi-migrations-theme');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          var legacy = localStorage.getItem('theme');
+          if (legacy === 'light' || legacy === 'dark') pref = legacy;
+        }
+        if (pref === 'light' || pref === 'dark') t = pref;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && t === 'dark') m.setAttribute('content', '#05070A');
+    })();
+  </script>
+</head>
+<body>
+  <div class="page" data-accent="teal">
+
+  <header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/method/">Method</a>
+      <div class="nav-drop">
+        <a class="nav-link" href="/platforms/">Platforms<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel">
+          <div class="nav-panel-inner nav-mega">
+            <div class="nav-col">
+              <span class="nav-col-head">Platforms</span>
+              <a class="nav-plat" href="/platforms/domo/"><span class="plat-mono plat-amber">Do</span><span class="nav-plat-text"><strong>Domo</strong><small>Source</small></span></a>
+              <a class="nav-plat" href="/platforms/tableau/"><span class="plat-mono plat-ink">Tb</span><span class="nav-plat-text"><strong>Tableau</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/power-bi/"><span class="plat-mono plat-teal">Pb</span><span class="nav-plat-text"><strong>Power BI</strong><small>Target · Source</small></span></a>
+              <a class="nav-plat" href="/platforms/looker/"><span class="plat-mono plat-ink">Lk</span><span class="nav-plat-text"><strong>Looker</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/qlik/"><span class="plat-mono plat-amber">Qk</span><span class="nav-plat-text"><strong>Qlik</strong><small>Source</small></span></a>
+            </div>
+            <div class="nav-col nav-col-routes">
+              <span class="nav-col-head">Popular migrations</span>
+              <a class="nav-route" href="/domo-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-amber">Do</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Domo to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route" href="/tableau-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-ink">Tb</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Tableau to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route-sm" href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI <span>guide</span></a>
+              <a class="nav-route-sm" href="/migration-guides/looker-to-power-bi/">Looker to Power BI <span>guide</span></a>
+            </div>
+            <a class="nav-plat-all" href="/platforms/">All supported platforms <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/case-studies/">Case Studies</a>
+      <a class="nav-link" href="/insights/">Insights</a>
+      <a class="nav-link" href="/about/">About</a>
+    </nav>
+    <button class="theme-btn theme-toggle" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-light" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg><svg class="i-dark" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg></button>
+    <div class="nav-split" id="nav-split">
+      <a class="nav-cta nav-cta-main" href="/dashboard/#/signup" data-cta="header_signup">Sign up</a>
+      <button class="nav-cta nav-cta-caret" id="auth-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Sign in options"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="auth-menu" id="auth-menu" role="menu" aria-labelledby="auth-toggle" hidden>
+        <a role="menuitem" href="/dashboard/#/signin" data-cta="header_signin"><strong>Sign in</strong><small>I already have an account</small></a>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <div class="menu-main">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/method/"><span class="menu-num">01</span>Method</a>
+        <a href="/platforms/"><span class="menu-num">02</span>Platforms</a>
+        <div class="menu-sub">
+          <a href="/platforms/domo/">Domo</a>
+          <a href="/platforms/tableau/">Tableau</a>
+          <a href="/platforms/power-bi/">Power BI</a>
+          <a href="/platforms/looker/">Looker</a>
+          <a href="/platforms/qlik/">Qlik</a>
+          <a class="menu-route" href="/domo-to-power-bi/">Domo → Power BI</a>
+          <a class="menu-route" href="/tableau-to-power-bi/">Tableau → Power BI</a>
+        </div>
+        <a href="/case-studies/"><span class="menu-num">03</span>Case Studies</a>
+        <a href="/insights/"><span class="menu-num">04</span>Insights</a>
+        <a href="/about/"><span class="menu-num">05</span>About</a>
+      </nav>
+      <div class="menu-more">
+        <div class="menu-group">
+          <span class="menu-group-head">Services</span>
+          <a href="/services/estate-assessment/">Estate assessment</a>
+          <a href="/services/full-migration/">Full migration</a>
+          <a href="/services/rationalization/">Rationalization</a>
+          <a href="/services/engagement-models/">Engagement models</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Resources</span>
+          <a href="/open-specifications/">Open specifications</a>
+          <a href="/migration-guides/">Migration guides</a>
+          <a href="/faqs/">FAQs</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Company</span>
+          <a href="/partners/">Partners</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Legal</span>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <a class="menu-signin" href="/dashboard/#/signin" data-cta="menu_signin">Sign in</a>
+      <a class="btn btn-teal" href="/dashboard/#/signup" data-cta="menu_signup">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+
+  <main>
+    <section class="subpage-hero">
+      <div class="abs sh-glow"></div>
+      <div class="abs sh-rings"></div>
+      <div class="abs sh-dots"></div>
+      <div class="wrap subpage-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">BI Migrations</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="/migration-guides/">Migration guides</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">Domo to Power BI mapping</span>
+        </nav>
+        <h1 class="subpage-title">Domo to Power BI, <em>mapped.</em></h1>
+        <p class="subpage-lead">How Domo DataSets, DataFlows, Beast Modes, cards and PDP policies map onto Power BI concepts, and the places a migration needs the most care.</p>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <div class="prose">
+<p>This guide is the detailed companion to our <a href="/domo-to-power-bi/">Domo to Power BI migration</a> service. Domo and Power BI organize analytics differently. Domo keeps data preparation, calculations and visuals close together around each DataSet. Power BI centers on the semantic model: tables, relationships and measures shared by many reports. A good migration doesn’t copy one into the other. It reshapes the estate around the model.</p>
+
+<h2 id="concept-mapping">Concept <em>mapping</em></h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Domo</th>
+      <th>Power BI</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DataSet</td>
+      <td>Table in a semantic model</td>
+      <td>Several related DataSets usually become one model with relationships.</td>
+    </tr>
+    <tr>
+      <td>Connector</td>
+      <td>Data source or warehouse pipeline</td>
+      <td>Many teams land data in a warehouse first, then import.</td>
+    </tr>
+    <tr>
+      <td>Magic ETL</td>
+      <td>Warehouse SQL pipeline or Power Query</td>
+      <td>Heavy transformations belong upstream of the model.</td>
+    </tr>
+    <tr>
+      <td>SQL DataFlow</td>
+      <td>SQL model</td>
+      <td>Translated to your warehouse’s SQL dialect.</td>
+    </tr>
+    <tr>
+      <td>DataSet view / DataFusion</td>
+      <td>SQL view or model table</td>
+      <td>Joins become model relationships where possible.</td>
+    </tr>
+    <tr>
+      <td>Beast Mode (aggregate)</td>
+      <td>DAX measure</td>
+      <td>Rewritten for filter context.</td>
+    </tr>
+    <tr>
+      <td>Beast Mode (row-level)</td>
+      <td>Calculated column, or a column upstream</td>
+      <td>Better computed before the model where possible.</td>
+    </tr>
+    <tr>
+      <td>Card</td>
+      <td>Report visual</td>
+      <td>Chart types are mapped to the nearest native visual.</td>
+    </tr>
+    <tr>
+      <td>Page / dashboard</td>
+      <td>Report page</td>
+      <td>Layout follows the dashboard definition.</td>
+    </tr>
+    <tr>
+      <td>Drill path</td>
+      <td>Hierarchy or drill-through</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Variables</td>
+      <td>Parameters or field parameters</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>PDP policy</td>
+      <td>Row-level security role</td>
+      <td>Tested role by role.</td>
+    </tr>
+    <tr>
+      <td>Alert</td>
+      <td>Data alert or subscription</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="where-to-take-care">Where to take <em>care</em></h2>
+
+<h3 id="beast-modes-and-filter-context">Beast Modes and filter context</h3>
+
+<p>Beast Modes are evaluated in the context of a single card. DAX measures are evaluated in the model’s filter context, which spans related tables. A formula that looks identical can give a different answer. Every translated Beast Mode is parity-tested against the original card’s results.</p>
+
+<h3 id="near-duplicate-calculations">Near-duplicate calculations</h3>
+
+<p>Large Domo instances often contain several copies of the same Beast Mode that have drifted apart. Pick one definition before migrating, rather than creating several DAX measures with confusingly similar names.</p>
+
+<h3 id="dedupe-steps-in-magic-etl">Dedupe steps in Magic ETL</h3>
+
+<p>Remove Duplicates, Rank &amp; Window and Group By all keep one row, and Domo’s documentation does not say how ties resolve. Write the tiebreaker down before the flow is rebuilt as SQL, or a parity check can pass by luck. The reasoning is in <a href="/insights/magic-etl-dedupe-tiebreaker/">Magic ETL never told you which duplicate it kept</a>.</p>
+
+<h3 id="dates-and-fiscal-calendars">Dates and fiscal calendars</h3>
+
+<p>Domo’s fiscal calendar and date granularity settings should become an explicit date table in Power BI, marked as a date table and related to every fact table.</p>
+
+<h3 id="dataset-grain">DataSet grain</h3>
+
+<p>Domo cards often read wide, denormalized DataSets. In Power BI, reshaping these into facts and dimensions gives smaller models and simpler DAX. Check the grain before building relationships.</p>
+
+<h2 id="two-translations-that-look-simple-and-arent">Two translations that look simple and aren’t</h2>
+
+<h3 id="fixed-functions-and-the-filters-they-still-obey">FIXED functions and the filters they still obey</h3>
+
+<p>Domo documents FIXED functions as level of detail expressions: they calculate against the DataSet instead of row by row. What gets lost in translation is the filter rule. Domo’s page says that if you don’t set up filter logic, all filters are applied. Three arguments change that:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>SUM(SUM(`Total Sales`) FIXED (BY `Region` FILTER NONE))
+SUM(SUM(`Total Sales`) FIXED (BY `Region` FILTER ALLOW `Product Category`))
+SUM(SUM(`Total Sales`) FIXED (BY `Region` FILTER DENY `State`))
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">FILTER NONE</code> applies no card filters, <code class="language-plaintext highlighter-rouge">FILTER ALLOW</code> applies none except the fields you name, and <code class="language-plaintext highlighter-rouge">FILTER DENY</code> applies all except the fields you name. A bare <code class="language-plaintext highlighter-rouge">FIXED (BY ...)</code> is a fourth behavior: group at that level, but keep every filter.</p>
+
+<p>DAX has its own pair of filter-removing functions, and neither matches any of the four. Microsoft says <code class="language-plaintext highlighter-rouge">ALLEXCEPT</code> “removes all context filters in the table except filters that have been applied to the specified columns”, and that <code class="language-plaintext highlighter-rouge">ALLSELECTED</code> ignores filters applied inside the query while keeping filters that come from outside. So <code class="language-plaintext highlighter-rouge">ALLEXCEPT(Sales, Sales[Region])</code> is closer to <code class="language-plaintext highlighter-rouge">FILTER NONE</code> than to the default, and still not the same, because it keeps a filter on Region itself and only touches filters on that one table. For each FIXED Beast Mode, write down which of the four behaviors it had, then test it with a filter on one dimension at a time. The longer version is in <a href="/insights/beast-mode-fixed-to-dax/">Beast Mode FIXED to DAX</a>.</p>
+
+<p>Domo also lists three limits: FIXED works only on non-federated DataSets, it can’t share a calculation with window functions, and a calculation containing it can’t be used as a card or dashboard filter. Check which of your cards were built around those limits before you copy their shape.</p>
+
+<h3 id="pdp-policies-all-rows-and-who-is-exempt">PDP policies, All Rows and who is exempt</h3>
+
+<p>Personalized Data Permissions and row-level security both filter rows by person. They disagree about who is exempt, how policies combine, and what happens to columns.</p>
+
+<p><strong>Who sees everything.</strong> Domo says DataSet owners and admins have access to all data, and the All Rows policy lets you give other people and groups the same. Power BI’s rule is by workspace role: Microsoft documents that RLS restricts only Viewers, and does not apply to Admin, Member or Contributor, who can edit the semantic model. Viewers with Build permission are still restricted. So an All Rows member has no role to port. It becomes a decision: is this person a Viewer who needs a role that lets every row through, or a Contributor who can also edit the model? The second is the easier answer and usually the wrong one.</p>
+
+<p><strong>Who sees nothing.</strong> Domo says people not included in a PDP policy can’t access the DataSet. Microsoft says users not assigned to any RLS role typically see no data. Both fail closed, which is good, but test it with a real account rather than reading it off the docs.</p>
+
+<p><strong>How policies combine.</strong> In Domo, separate policies on one DataSet are OR logic, and one policy with two or more values is AND logic. In Power BI, a user can belong to more than one role and the roles are additive. The mapping follows: each Domo policy becomes a role, and a policy with two values becomes one role whose expression requires both. Getting this backwards gives people more rows or fewer rows than they had, with no error either way.</p>
+
+<p><strong>Dynamic rules.</strong> Domo offers Simple PDP, assigned by group, and Dynamic PDP, driven by user attributes. The Power BI pattern for the second is a user-mapping table and <code class="language-plaintext highlighter-rouge">USERPRINCIPALNAME()</code>. Microsoft notes that Test as role uses your own identity, so check guests and other special accounts by signing in as them.</p>
+
+<p><strong>Pipelines.</strong> Domo applies PDP to DataFlows built on the DataSet, and says a DataFlow runs only if its owner is an admin with the right grant, owns the input, or is in All Rows. After migration the pipeline lives in the warehouse. For imported models, Microsoft says the security roles in the data source aren’t used, so every rule that Domo enforced upstream has to be written again in the model or the warehouse, on purpose.</p>
+
+<p><strong>Column masking.</strong> Domo’s column policies hide some or all of a column’s values. Microsoft says RLS can’t limit columns: if you can see a row, you see all its columns. Object-level security hides a column from a role, set up in TMDL view or an external tool such as Tabular Editor, and visuals that use it show a field-not-found message to those viewers. A card that used to show masked values becomes a card that errors. That is a design conversation with the data owner, not a mapping rule.</p>
+
+<p>A parity test for security is a table: one real user for each policy, one owner, one admin, one All Rows member, one person in no policy, and one guest if you have them. Row count in Domo, row count in Power BI. They match or the cutover waits. Domo’s DomoStats reports on row policies, their conditions and their assignments are a good place to build the inventory (they are marked beta).</p>
+
+<h2 id="a-migration-checklist">A migration <em>checklist</em></h2>
+
+<ol>
+  <li>Export Domo metadata and usage; retire dormant cards and pages.</li>
+  <li>Agree one definition for each duplicated Beast Mode.</li>
+  <li>Translate DataSets and DataFlows into SQL models and pipelines.</li>
+  <li>Design the semantic model: facts, dimensions and a date table.</li>
+  <li>Translate Beast Modes into DAX measures and parity-test them, FIXED filter behavior included.</li>
+  <li>Rebuild pages as reports; map PDP policies, All Rows members and column masking to row-level security roles, workspace roles and object-level security.</li>
+  <li>Run both platforms in parallel, sign off each wave, then cut over.</li>
+</ol>
+
+<h2 id="related-reading">Related <em>reading</em></h2>
+
+<ul>
+  <li><a href="/insights/who-skips-pdp/">Who skips your Domo row policies?</a>: the owners, admins and All Rows members Domo exempts, and the Power BI workspace roles that skip row-level security.</li>
+  <li><a href="/insights/domo-triggers-vs-power-bi-clock/">Domo runs when the data arrives. Power BI runs on a clock.</a>: decide each dashboard’s freshness before you pick a refresh schedule.</li>
+  <li><a href="/insights/domo-renewal-exit-price/">Your Domo renewal needs an exit price</a>: how to get the number for leaving before you sign again.</li>
+  <li><a href="/insights/test-an-automated-domo-migration/">How to test an automated Domo to Power BI migration before you buy one</a>: what a proof of concept should hit.</li>
+  <li><a href="/insights/domo-alerts-are-shared/">Domo alerts are shared. Power BI dashboard alerts are private.</a>: who gets notified today, and who will after cutover.</li>
+  <li><a href="/insights/retire-before-you-migrate/">Retire before you migrate</a> and <a href="/insights/proving-parity/">Proving parity</a>: the first and last steps of the checklist above.</li>
+</ul>
+
+<h2 id="domo-to-power-bi-faqs">Domo to Power BI <em>FAQs</em></h2>
+
+<div class="faq">
+<details class="faq-item">
+<summary><span>What does a Domo DataSet become in Power BI?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>A table in a semantic model. Several related DataSets usually become one model with relationships, and a Domo card becomes a report visual. Power BI centers on the semantic model shared by many reports, so a good migration reshapes the estate around the model instead of copying cards one by one.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How do Beast Modes translate to DAX?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>An aggregate Beast Mode becomes a DAX measure, and a row-level Beast Mode becomes a calculated column or, better, a column computed upstream. A formula that looks identical can give a different answer, because a Beast Mode is evaluated in the context of one card and a DAX measure in the model’s filter context. Parity-test every translated Beast Mode against the original card.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>What replaces a Domo FIXED function in DAX?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Nothing matches directly. Domo’s FIXED has four filter behaviors: a bare <code class="language-plaintext highlighter-rouge">FIXED (BY ...)</code> keeps every filter, <code class="language-plaintext highlighter-rouge">FILTER NONE</code> applies none, <code class="language-plaintext highlighter-rouge">FILTER ALLOW</code> applies only the fields you name, and <code class="language-plaintext highlighter-rouge">FILTER DENY</code> applies all except the fields you name. <code class="language-plaintext highlighter-rouge">ALLEXCEPT</code> and <code class="language-plaintext highlighter-rouge">ALLSELECTED</code> in DAX match none of the four exactly. For each FIXED Beast Mode, write down which behavior it had, then test with a filter on one dimension at a time.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How do Domo PDP policies map to Power BI row-level security?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Each Domo policy becomes a row-level security role, and a policy with two values becomes one role whose expression requires both. Domo treats separate policies as OR logic, and Power BI roles are additive. RLS restricts only workspace Viewers, so an All Rows member needs a decision, not a port. RLS also can’t hide columns, which takes object-level security.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>What happens to Magic ETL flows?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Heavy transformations belong upstream of the model, in warehouse SQL pipelines or Power Query. Dedupe steps need care: Remove Duplicates, Rank &amp; Window and Group By all keep one row, and Domo’s documentation does not say how ties resolve. Write the tiebreaker down before the flow is rebuilt as SQL.</p>
+</div>
+</details>
+</div>
+
+<p>Sources: Domo’s Knowledge Base pages on Personalized Data Permissions and Beast Mode FIXED Functions, and Microsoft Learn’s pages on row-level security, object-level security, <code class="language-plaintext highlighter-rouge">ALLEXCEPT</code> and <code class="language-plaintext highlighter-rouge">ALLSELECTED</code>, all read on 18 October 2026. Confirm each behavior in your own instance before you rely on it.</p>
+
+<p>See also: <a href="/domo-to-power-bi/">Domo to Power BI migration</a> · <a href="/platforms/domo/">Domo</a> · <a href="/platforms/power-bi/">Power BI</a> · <a href="/services/full-migration/">Full migration</a> · <a href="/method/">Method</a></p>
+
+      </div>
+      <aside class="page-aside">
+        <div class="aside-sticky">
+          <nav class="toc" aria-label="On this page" hidden>
+            <span class="toc-head">On this page</span>
+            <ol class="toc-list"></ol>
+          </nav>
+          <div class="aside-card">
+            <span class="eyebrow">Free estate scan</span>
+            <a class="btn btn-teal btn-sm" href="/dashboard/#/signup" data-cta="post_aside_signup">Sign up <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-band">
+  <div class="abs scan-grid"></div>
+  <div class="wrap cta-inner cta-inner-solo">
+    <div class="cta-side">
+      <div class="cta-actions">
+        <a class="btn btn-teal btn-wrap" href="/dashboard/#/signup" data-cta="band_signup">Ready for a project quote? Begin your Estate Scan journey (typically a 1-hour process). <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/" data-cta="band_talk">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-sitemap">
+    <div class="footer-col">
+      <span class="footer-head">Platform</span>
+      <a class="footer-link" href="/platforms/">Supported platforms</a>
+      <a class="footer-link" href="/method/">How it works</a>
+      <a class="footer-link" href="/open-specifications/">Open specifications</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Services</span>
+      <a class="footer-link" href="/services/estate-assessment/">Estate assessment</a>
+      <a class="footer-link" href="/services/full-migration/">Full migration</a>
+      <a class="footer-link" href="/services/rationalization/">Rationalization</a>
+      <a class="footer-link" href="/services/engagement-models/">Engagement models</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Resources</span>
+      <a class="footer-link" href="/case-studies/">Case Studies</a>
+      <a class="footer-link" href="/insights/">Insights</a>
+      <a class="footer-link" href="/migration-guides/">Migration guides</a>
+      <a class="footer-link" href="/faqs/">FAQs</a>
+      <a class="footer-link footer-link-cta" href="/dashboard/#/signup">Sign up →</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Company</span>
+      <a class="footer-link" href="/about/">About us</a>
+      <a class="footer-link" href="/partners/">Partners</a>
+      <a class="footer-link" href="/contact/">Contact</a>
+      <a class="footer-link" href="/dashboard/#/signin">Sign in</a>
+    </div>
+  </div>
+  <div class="wrap footer-routes">
+    <span class="footer-head">Popular migrations</span>
+    <div class="footer-routes-links">
+      <a href="/domo-to-power-bi/">Domo to Power BI migration</a>
+      <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a>
+      <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI migration guide</a>
+      <a href="/migration-guides/looker-to-power-bi/">Looker to Power BI migration guide</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">BI<span>/</span>Migrations</div>
+  <div class="wrap footer-bar">
+    <a class="footer-brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <div class="footer-legal">
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://toolradar.com/tools/bi-migrations">BI Migrations on Toolradar</a>
+      <span>© 2026 BI Migrations, LLC</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+  <script src="/assets/js/main.js?v=1796818343" defer></script>
+  <script>
+    // Preview build only: forms are switched off, so say so instead of posting anywhere.
+    document.addEventListener('submit', function (e) {
+      if (!e.target.matches || !e.target.matches('form[data-contact-form]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var status = e.target.querySelector('.form-status');
+      if (status) { status.textContent = 'Forms are switched off in the preview. Nothing was sent.'; status.classList.add('is-error'); }
+    }, true);
+  </script>
+</body>
+</html>

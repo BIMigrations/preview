@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796818343">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Looker to Power BI migration guide | BI Migrations</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Looker to Power BI migration guide" />
+<meta name="author" content="BI Migrations" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="How LookML models, explores, views, derived tables and access filters map onto Power BI semantic models and reports, and where a Looker migration needs care." />
+<meta name="twitter:description" property="og:description" content="How LookML models, explores, views, derived tables and access filters map onto Power BI semantic models and reports, and where a Looker migration needs care." />
+<link rel="canonical" href="https://preview.bimigrations.com/migration-guides/looker-to-power-bi/" />
+<meta property="og:url" content="https://preview.bimigrations.com/migration-guides/looker-to-power-bi/" />
+<meta property="og:site_name" content="BI Migrations" />
+<meta property="og:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T17:42:23+05:30" />
+<meta property="article:modified_time" content="2026-12-09T17:42:23+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta name="twitter:title" content="Looker to Power BI migration guide" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@BI Migrations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Organization","name":"BI Migrations","url":"https://bimigrations.com"},"dateModified":"2026-12-09T17:42:23+05:30","datePublished":"2026-12-09T17:42:23+05:30","description":"How LookML models, explores, views, derived tables and access filters map onto Power BI semantic models and reports, and where a Looker migration needs care.","headline":"Looker to Power BI migration guide","image":"https://preview.bimigrations.com/assets/img/og/default.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://preview.bimigrations.com/migration-guides/looker-to-power-bi/"},"url":"https://preview.bimigrations.com/migration-guides/looker-to-power-bi/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://preview.bimigrations.com/feed.xml" title="BI Migrations" />
+  <meta name="robots" content="noindex, nofollow">
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"BI Migrations","item":"https://preview.bimigrations.com/"},{"@type":"ListItem","position":2,"name":"Migration guides","item":"https://preview.bimigrations.com/migration-guides/"},{"@type":"ListItem","position":3,"name":"Looker to Power BI","item":"https://preview.bimigrations.com/migration-guides/looker-to-power-bi/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a Looker explore become in Power BI?","acceptedAnswer":{"@type":"Answer","text":"Join logic in an explore becomes relationships within a semantic model, a view becomes a table, and a measure becomes a DAX measure. Wide explores with many optional joins may become several focused semantic models, or one model with carefully chosen relationship directions."}},{"@type":"Question","name":"Does Power BI have symmetric aggregates like Looker?","acceptedAnswer":{"@type":"Answer","text":"No. Looker automatically protects measures from double-counting when joins fan out, and Power BI doesn’t. Relationships and grain have to be modeled so that measures aggregate correctly, and parity tests confirm they do."}},{"@type":"Question","name":"What replaces a Looker persistent derived table (PDT) in Power BI?","acceptedAnswer":{"@type":"Answer","text":"Power BI has no equivalent object, because the storage layer is not the BI tool’s job. Each PDT becomes a table or view in the warehouse, and its trigger becomes a pipeline schedule or a dependency on the upstream load. Write the trigger down before migrating, since it is often the only record of when the business expects that number to refresh."}},{"@type":"Question","name":"How do Looker access filters map to Power BI row-level security?","acceptedAnswer":{"@type":"Answer","text":"A user attribute that drives row-level access maps to a row-level security role, a DAX expression that returns true or false per row, such as [UserEmail] = USERPRINCIPALNAME(). Microsoft documents that RLS applies only to workspace Viewers, so test with one real user per role and compare row counts on both platforms."}},{"@type":"Question","name":"How do I translate a Looker measure with a filter into DAX?","acceptedAnswer":{"@type":"Answer","text":"A Looker measure with filters: [is_contractor: \"yes\"] becomes a measure that changes the filter context with CALCULATE. Keep layered Looker type: number measures as separate DAX measures and combine them, rather than flattening them into one long expression."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Looker to Power BI migration guide","description":"How LookML models, explores, views, derived tables and access filters map onto Power BI semantic models and reports, and where a Looker migration needs care.","url":"https://preview.bimigrations.com/migration-guides/looker-to-power-bi/","about":[{"@type":"SoftwareApplication","name":"Looker"},{"@type":"SoftwareApplication","name":"Power BI"}],"publisher":{"@type":"Organization","@id":"https://preview.bimigrations.com/#organization","name":"BI Migrations"}}
+</script>
+
+  <script>
+    // Set theme before paint to avoid a flash. The preference is shared with
+    // the dashboard app (same origin): "bi-migrations-theme" holds
+    // 'light' | 'dark' | 'system' — 'system' (the dashboard's follow-the-OS
+    // choice) and an unset value both follow prefers-color-scheme here. The
+    // old site-only key ('theme') is read as a one-time fallback for choices
+    // made before the shared key existed.
+    (function () {
+      var t = 'light';
+      try {
+        var pref = localStorage.getItem('bi-migrations-theme');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          var legacy = localStorage.getItem('theme');
+          if (legacy === 'light' || legacy === 'dark') pref = legacy;
+        }
+        if (pref === 'light' || pref === 'dark') t = pref;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && t === 'dark') m.setAttribute('content', '#05070A');
+    })();
+  </script>
+</head>
+<body>
+  <div class="page" data-accent="teal">
+
+  <header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/method/">Method</a>
+      <div class="nav-drop">
+        <a class="nav-link" href="/platforms/">Platforms<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel">
+          <div class="nav-panel-inner nav-mega">
+            <div class="nav-col">
+              <span class="nav-col-head">Platforms</span>
+              <a class="nav-plat" href="/platforms/domo/"><span class="plat-mono plat-amber">Do</span><span class="nav-plat-text"><strong>Domo</strong><small>Source</small></span></a>
+              <a class="nav-plat" href="/platforms/tableau/"><span class="plat-mono plat-ink">Tb</span><span class="nav-plat-text"><strong>Tableau</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/power-bi/"><span class="plat-mono plat-teal">Pb</span><span class="nav-plat-text"><strong>Power BI</strong><small>Target · Source</small></span></a>
+              <a class="nav-plat" href="/platforms/looker/"><span class="plat-mono plat-ink">Lk</span><span class="nav-plat-text"><strong>Looker</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/qlik/"><span class="plat-mono plat-amber">Qk</span><span class="nav-plat-text"><strong>Qlik</strong><small>Source</small></span></a>
+            </div>
+            <div class="nav-col nav-col-routes">
+              <span class="nav-col-head">Popular migrations</span>
+              <a class="nav-route" href="/domo-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-amber">Do</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Domo to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route" href="/tableau-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-ink">Tb</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Tableau to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route-sm" href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI <span>guide</span></a>
+              <a class="nav-route-sm" href="/migration-guides/looker-to-power-bi/">Looker to Power BI <span>guide</span></a>
+            </div>
+            <a class="nav-plat-all" href="/platforms/">All supported platforms <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/case-studies/">Case Studies</a>
+      <a class="nav-link" href="/insights/">Insights</a>
+      <a class="nav-link" href="/about/">About</a>
+    </nav>
+    <button class="theme-btn theme-toggle" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-light" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg><svg class="i-dark" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg></button>
+    <div class="nav-split" id="nav-split">
+      <a class="nav-cta nav-cta-main" href="/dashboard/#/signup" data-cta="header_signup">Sign up</a>
+      <button class="nav-cta nav-cta-caret" id="auth-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Sign in options"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="auth-menu" id="auth-menu" role="menu" aria-labelledby="auth-toggle" hidden>
+        <a role="menuitem" href="/dashboard/#/signin" data-cta="header_signin"><strong>Sign in</strong><small>I already have an account</small></a>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <div class="menu-main">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/method/"><span class="menu-num">01</span>Method</a>
+        <a href="/platforms/"><span class="menu-num">02</span>Platforms</a>
+        <div class="menu-sub">
+          <a href="/platforms/domo/">Domo</a>
+          <a href="/platforms/tableau/">Tableau</a>
+          <a href="/platforms/power-bi/">Power BI</a>
+          <a href="/platforms/looker/">Looker</a>
+          <a href="/platforms/qlik/">Qlik</a>
+          <a class="menu-route" href="/domo-to-power-bi/">Domo → Power BI</a>
+          <a class="menu-route" href="/tableau-to-power-bi/">Tableau → Power BI</a>
+        </div>
+        <a href="/case-studies/"><span class="menu-num">03</span>Case Studies</a>
+        <a href="/insights/"><span class="menu-num">04</span>Insights</a>
+        <a href="/about/"><span class="menu-num">05</span>About</a>
+      </nav>
+      <div class="menu-more">
+        <div class="menu-group">
+          <span class="menu-group-head">Services</span>
+          <a href="/services/estate-assessment/">Estate assessment</a>
+          <a href="/services/full-migration/">Full migration</a>
+          <a href="/services/rationalization/">Rationalization</a>
+          <a href="/services/engagement-models/">Engagement models</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Resources</span>
+          <a href="/open-specifications/">Open specifications</a>
+          <a href="/migration-guides/">Migration guides</a>
+          <a href="/faqs/">FAQs</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Company</span>
+          <a href="/partners/">Partners</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Legal</span>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <a class="menu-signin" href="/dashboard/#/signin" data-cta="menu_signin">Sign in</a>
+      <a class="btn btn-teal" href="/dashboard/#/signup" data-cta="menu_signup">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+
+  <main>
+    <section class="subpage-hero">
+      <div class="abs sh-glow"></div>
+      <div class="abs sh-rings"></div>
+      <div class="abs sh-dots"></div>
+      <div class="wrap subpage-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">BI Migrations</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="/migration-guides/">Migration guides</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">Looker to Power BI</span>
+        </nav>
+        <h1 class="subpage-title">Looker to Power BI, <em>mapped.</em></h1>
+        <p class="subpage-lead">How LookML models, explores, views, derived tables and access filters map onto Power BI semantic models and reports, and where a Looker migration needs care.</p>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <div class="prose">
+<p>Looker and Power BI both put a semantic layer at the center, which makes this one of the more natural migrations. LookML is already code. The work is in resolving what that code does at query time, and in modeling it correctly for Power BI’s engine.</p>
+
+<h2 id="concept-mapping">Concept <em>mapping</em></h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Looker</th>
+      <th>Power BI</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Model</td>
+      <td>Semantic model</td>
+      <td>Often several models consolidate into fewer.</td>
+    </tr>
+    <tr>
+      <td>Explore</td>
+      <td>Relationships within a semantic model</td>
+      <td>Join logic becomes relationships.</td>
+    </tr>
+    <tr>
+      <td>View</td>
+      <td>Table</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Dimension</td>
+      <td>Column or calculated column</td>
+      <td>Compute upstream where possible.</td>
+    </tr>
+    <tr>
+      <td>Dimension group (time)</td>
+      <td>Date table</td>
+      <td>Shared across facts.</td>
+    </tr>
+    <tr>
+      <td>Measure</td>
+      <td>DAX measure</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Derived table (SQL or native)</td>
+      <td>SQL view or table</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Persistent derived table</td>
+      <td>Scheduled warehouse table</td>
+      <td>Rebuilt by a pipeline instead of the BI tool.</td>
+    </tr>
+    <tr>
+      <td>Parameter / templated filter</td>
+      <td>Field parameter or what-if parameter</td>
+      <td>Liquid is resolved into explicit logic.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sql_always_where</code></td>
+      <td>Filter in the model, or row-level security</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Access filter / user attribute</td>
+      <td>Row-level security role</td>
+      <td>Tested role by role.</td>
+    </tr>
+    <tr>
+      <td>LookML or user-defined dashboard</td>
+      <td>Report</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Look</td>
+      <td>Report page or visual</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>Schedule</td>
+      <td>Subscription</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="where-to-take-care">Where to take <em>care</em></h2>
+
+<h3 id="symmetric-aggregates">Symmetric aggregates</h3>
+
+<p>Looker automatically protects measures from double-counting when joins fan out. Power BI doesn’t. Relationships and grain must be modeled so that measures aggregate correctly, and parity tests confirm they do. The long version, with where the protection goes in the model, is in <a href="/insights/looker-symmetric-aggregates/">what symmetric aggregates did</a>.</p>
+
+<h3 id="liquid-templating">Liquid templating</h3>
+
+<p>LookML can change its SQL at query time based on filters, parameters and user attributes. Each templated block has to be resolved into explicit model logic or parameters.</p>
+
+<h3 id="explores-with-many-joins">Explores with many joins</h3>
+
+<p>Wide explores with many optional joins may become several focused semantic models, or one model with carefully chosen relationship directions.</p>
+
+<h3 id="access-filters">Access filters</h3>
+
+<p>User attributes that drive row-level access map to row-level security roles. The mapping is tested by checking what a user in each role sees on both platforms.</p>
+
+<h2 id="three-translations-that-look-simple-and-arent">Three translations that look simple and aren’t</h2>
+
+<h3 id="filtered-measures">Filtered measures</h3>
+
+<p>A Looker measure can carry its own filter. Per Looker’s reference, the <code class="language-plaintext highlighter-rouge">filters</code> parameter applies a filter to that one measure, not to the whole query, and it works on <code class="language-plaintext highlighter-rouge">count</code>, <code class="language-plaintext highlighter-rouge">count_distinct</code>, <code class="language-plaintext highlighter-rouge">sum</code> and <code class="language-plaintext highlighter-rouge">average</code> measures but not on <code class="language-plaintext highlighter-rouge">type: number</code>.</p>
+
+<pre><code class="language-lookml">measure: contractor_count {
+  type: count
+  filters: [is_contractor: "yes"]
+}
+</code></pre>
+
+<p>The Power BI equivalent is a measure that changes the filter context with <code class="language-plaintext highlighter-rouge">CALCULATE</code>:</p>
+
+<pre><code class="language-dax">Contractor Count =
+CALCULATE ( COUNTROWS ( Staff ), Staff[Is Contractor] = TRUE () )
+</code></pre>
+
+<p>The catch is the <code class="language-plaintext highlighter-rouge">type: number</code> rule. A Looker measure that divides two filtered measures is a <code class="language-plaintext highlighter-rouge">number</code> measure built on top of them. In DAX you keep that layering by writing each piece as its own measure, then combining them. Flattening them into one long expression is how parity bugs get in.</p>
+
+<h3 id="persistent-derived-tables">Persistent derived tables</h3>
+
+<p>Looker defines a persistent derived table (PDT) as a derived table written into a scratch schema on your database, rebuilt by a trigger: <code class="language-plaintext highlighter-rouge">datagroup_trigger</code>, <code class="language-plaintext highlighter-rouge">sql_trigger_value</code>, or time-based <code class="language-plaintext highlighter-rouge">persist_for</code>. Power BI has no equivalent object, because the storage layer is not the BI tool’s job. Each PDT becomes a table or view in the warehouse, and its trigger becomes a pipeline schedule or a dependency on the upstream load. Write the trigger down before migrating. It is often the only record of when the business expects that number to refresh.</p>
+
+<h3 id="access-filters-and-who-sees-what">Access filters and who sees what</h3>
+
+<p>A Looker <code class="language-plaintext highlighter-rouge">access_filter</code> takes a fully scoped field and a user attribute. Looker’s reference says users with no value set for that attribute get an error when they open the Explore, admins included. Power BI row-level security works differently in the ways that matter for testing:</p>
+
+<ul>
+  <li>A role is a DAX expression that returns true or false per row, such as <code class="language-plaintext highlighter-rouge">[UserEmail] = USERPRINCIPALNAME()</code>.</li>
+  <li>Microsoft documents that RLS applies only to workspace Viewers. It does not apply to Admin, Member or Contributor, so whoever built the migration will see everything unless they test as a role.</li>
+  <li>Test as role uses your own identity, so a dynamic rule based on <code class="language-plaintext highlighter-rouge">USERPRINCIPALNAME()</code> has to be checked with a real account for each kind of user, guests included.</li>
+</ul>
+
+<p>A parity test for security is a table: one real user per role, the row count each sees in Looker, the row count each sees in Power BI. They match or the cutover waits.</p>
+
+<h2 id="a-migration-checklist">A migration <em>checklist</em></h2>
+
+<ol>
+  <li>Parse LookML and usage; retire explores, Looks and dashboards nobody queries.</li>
+  <li>Translate views and derived tables into SQL models; schedule PDT replacements.</li>
+  <li>Design semantic models from explores, with a shared date table.</li>
+  <li>Translate measures into DAX and parity-test against Looker results.</li>
+  <li>Resolve Liquid templating into parameters or model logic.</li>
+  <li>Rebuild dashboards and Looks as reports; map access filters to row-level security.</li>
+  <li>Run both platforms in parallel, sign off each wave, then cut over.</li>
+</ol>
+
+<h2 id="looker-to-power-bi-faqs">Looker to Power BI <em>FAQs</em></h2>
+
+<div class="faq">
+<details class="faq-item">
+<summary><span>What does a Looker explore become in Power BI?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Join logic in an explore becomes relationships within a semantic model, a view becomes a table, and a measure becomes a DAX measure. Wide explores with many optional joins may become several focused semantic models, or one model with carefully chosen relationship directions.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Does Power BI have symmetric aggregates like Looker?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>No. Looker automatically protects measures from double-counting when joins fan out, and Power BI doesn’t. Relationships and grain have to be modeled so that measures aggregate correctly, and parity tests confirm they do.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>What replaces a Looker persistent derived table (PDT) in Power BI?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Power BI has no equivalent object, because the storage layer is not the BI tool’s job. Each PDT becomes a table or view in the warehouse, and its trigger becomes a pipeline schedule or a dependency on the upstream load. Write the trigger down before migrating, since it is often the only record of when the business expects that number to refresh.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How do Looker access filters map to Power BI row-level security?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>A user attribute that drives row-level access maps to a row-level security role, a DAX expression that returns true or false per row, such as <code class="language-plaintext highlighter-rouge">[UserEmail] = USERPRINCIPALNAME()</code>. Microsoft documents that RLS applies only to workspace Viewers, so test with one real user per role and compare row counts on both platforms.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How do I translate a Looker measure with a filter into DAX?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>A Looker measure with <code class="language-plaintext highlighter-rouge">filters: [is_contractor: "yes"]</code> becomes a measure that changes the filter context with <code class="language-plaintext highlighter-rouge">CALCULATE</code>. Keep layered Looker <code class="language-plaintext highlighter-rouge">type: number</code> measures as separate DAX measures and combine them, rather than flattening them into one long expression.</p>
+</div>
+</details>
+</div>
+
+<p>Sources: Looker’s reference pages for measure <code class="language-plaintext highlighter-rouge">filters</code>, measure types, <code class="language-plaintext highlighter-rouge">access_filter</code> and persistent derived tables (docs.cloud.google.com/looker), and Microsoft Learn’s pages on <code class="language-plaintext highlighter-rouge">CALCULATE</code> and row-level security.</p>
+
+<p>See also: <a href="/platforms/looker/">Looker</a> · <a href="/platforms/power-bi/">Power BI</a> · <a href="/method/">Method</a></p>
+
+      </div>
+      <aside class="page-aside">
+        <div class="aside-sticky">
+          <nav class="toc" aria-label="On this page" hidden>
+            <span class="toc-head">On this page</span>
+            <ol class="toc-list"></ol>
+          </nav>
+          <div class="aside-card">
+            <span class="eyebrow">Free estate scan</span>
+            <a class="btn btn-teal btn-sm" href="/dashboard/#/signup" data-cta="post_aside_signup">Sign up <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-band">
+  <div class="abs scan-grid"></div>
+  <div class="wrap cta-inner cta-inner-solo">
+    <div class="cta-side">
+      <div class="cta-actions">
+        <a class="btn btn-teal btn-wrap" href="/dashboard/#/signup" data-cta="band_signup">Ready for a project quote? Begin your Estate Scan journey (typically a 1-hour process). <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/" data-cta="band_talk">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-sitemap">
+    <div class="footer-col">
+      <span class="footer-head">Platform</span>
+      <a class="footer-link" href="/platforms/">Supported platforms</a>
+      <a class="footer-link" href="/method/">How it works</a>
+      <a class="footer-link" href="/open-specifications/">Open specifications</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Services</span>
+      <a class="footer-link" href="/services/estate-assessment/">Estate assessment</a>
+      <a class="footer-link" href="/services/full-migration/">Full migration</a>
+      <a class="footer-link" href="/services/rationalization/">Rationalization</a>
+      <a class="footer-link" href="/services/engagement-models/">Engagement models</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Resources</span>
+      <a class="footer-link" href="/case-studies/">Case Studies</a>
+      <a class="footer-link" href="/insights/">Insights</a>
+      <a class="footer-link" href="/migration-guides/">Migration guides</a>
+      <a class="footer-link" href="/faqs/">FAQs</a>
+      <a class="footer-link footer-link-cta" href="/dashboard/#/signup">Sign up →</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Company</span>
+      <a class="footer-link" href="/about/">About us</a>
+      <a class="footer-link" href="/partners/">Partners</a>
+      <a class="footer-link" href="/contact/">Contact</a>
+      <a class="footer-link" href="/dashboard/#/signin">Sign in</a>
+    </div>
+  </div>
+  <div class="wrap footer-routes">
+    <span class="footer-head">Popular migrations</span>
+    <div class="footer-routes-links">
+      <a href="/domo-to-power-bi/">Domo to Power BI migration</a>
+      <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a>
+      <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI migration guide</a>
+      <a href="/migration-guides/looker-to-power-bi/">Looker to Power BI migration guide</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">BI<span>/</span>Migrations</div>
+  <div class="wrap footer-bar">
+    <a class="footer-brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <div class="footer-legal">
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://toolradar.com/tools/bi-migrations">BI Migrations on Toolradar</a>
+      <span>© 2026 BI Migrations, LLC</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+  <script src="/assets/js/main.js?v=1796818343" defer></script>
+  <script>
+    // Preview build only: forms are switched off, so say so instead of posting anywhere.
+    document.addEventListener('submit', function (e) {
+      if (!e.target.matches || !e.target.matches('form[data-contact-form]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var status = e.target.querySelector('.form-status');
+      if (status) { status.textContent = 'Forms are switched off in the preview. Nothing was sent.'; status.classList.add('is-error'); }
+    }, true);
+  </script>
+</body>
+</html>

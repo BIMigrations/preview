@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796818343">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>FAQs | BI Migrations</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="FAQs" />
+<meta name="author" content="BI Migrations" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="The things people most often ask before starting a BI migration with us. Can’t find yours? Get in touch." />
+<meta name="twitter:description" property="og:description" content="The things people most often ask before starting a BI migration with us. Can’t find yours? Get in touch." />
+<link rel="canonical" href="https://preview.bimigrations.com/faqs/" />
+<meta property="og:url" content="https://preview.bimigrations.com/faqs/" />
+<meta property="og:site_name" content="BI Migrations" />
+<meta property="og:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://preview.bimigrations.com/assets/img/og/default.png" />
+<meta name="twitter:title" content="FAQs" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@BI Migrations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Organization","name":"BI Migrations","url":"https://bimigrations.com"},"description":"The things people most often ask before starting a BI migration with us. Can’t find yours? Get in touch.","headline":"FAQs","image":"https://preview.bimigrations.com/assets/img/og/default.png","url":"https://preview.bimigrations.com/faqs/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://preview.bimigrations.com/feed.xml" title="BI Migrations" />
+  <meta name="robots" content="noindex, nofollow">
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"BI Migrations","item":"https://preview.bimigrations.com/"},{"@type":"ListItem","position":2,"name":"FAQs","item":"https://preview.bimigrations.com/faqs/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you need from us to start?","acceptedAnswer":{"@type":"Answer","text":"A read-only metadata export from your current BI platform. It describes your datasets, calculations and dashboards, not the data inside them. No platform access is required for the free estate scan, and we sign a mutual NDA as standard. We’ll send platform-specific instructions for producing the export."}},{"@type":"Question","name":"Which BI platforms do you support?","acceptedAnswer":{"@type":"Answer","text":"Our featured platforms are Domo, Tableau, Power BI, Looker and Qlik (Qlik Sense and QlikView). MicroStrategy and Cognos are also in scope as sources, and Sigma and Superset as targets. See supported platforms for the full list."}},{"@type":"Question","name":"Do you migrate Domo to Power BI?","acceptedAnswer":{"@type":"Answer","text":"Yes, it’s one of the routes we run most. DataSets, Magic ETL and SQL DataFlows, Beast Modes, cards and PDP policies are converted into native Power BI semantic models, DAX measures, reports and row-level security, with every metric parity-tested. See Domo to Power BI migration."}},{"@type":"Question","name":"Do you migrate Tableau to Power BI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workbooks, data sources, extracts, calculated fields, LOD expressions, table calculations and user filters are converted into native Power BI, with every metric parity-tested. See Tableau to Power BI migration and our guide to converting Tableau calculations to DAX."}},{"@type":"Question","name":"What are \"open specifications\"?","acceptedAnswer":{"@type":"Answer","text":"Plain-text descriptions of your estate that any engineer can read: SQL for models, Airflow and Python for transformations, JSON and YAML for dashboard definitions, plus a field-level lineage graph. They live in your repository and belong to you. More on open specifications."}},{"@type":"Question","name":"Is this just a SQL translator?","acceptedAnswer":{"@type":"Answer","text":"No. SQL translation is one part of it. Our automated migration tool reads the whole estate (models, transformations, calculated fields, dashboards and permissions), translates it into open specifications, and then produces native artifacts on the target BI platform, with calculations rewritten in that platform’s own language."}},{"@type":"Question","name":"How much of the migration is automated?","acceptedAnswer":{"@type":"Answer","text":"In a typical estate, around 78% is converted by our automated migration tool with no analyst in the loop. The rest (unusual calculations, undocumented business logic, platform-specific features) is handled by our engineers, and every item is tracked in the same backlog."}},{"@type":"Question","name":"How do you prove the numbers still match?","acceptedAnswer":{"@type":"Answer","text":"With automated parity tests. Every migrated metric is calculated on both the source and the target for the same slices and compared. Anything outside the agreed tolerance is investigated and fixed before cutover. You receive the parity report. More on risk and governance."}},{"@type":"Question","name":"How long does a migration take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the size and complexity of the estate, which is exactly what the estate assessment measures. Across our engagements, the median time from kickoff to cutover is 11 weeks."}},{"@type":"Question","name":"Do we have to freeze development during the migration?","acceptedAnswer":{"@type":"Answer","text":"Not for the whole project. Work is delivered in waves, and each wave has a short change window before its cutover. Changes made to the source in the meantime are picked up by a re-scan and carried into the specifications."}},{"@type":"Question","name":"What happens to dashboards nobody uses?","acceptedAnswer":{"@type":"Answer","text":"We recommend retiring them rather than migrating them. Usage data from the scan shows what hasn’t been opened in a long time, and your owners decide what goes. Retired items remain in the specifications, so nothing is lost. See rationalization."}},{"@type":"Question","name":"Can we change BI platform again later?","acceptedAnswer":{"@type":"Answer","text":"Yes, that’s the point. Because the estate is held as open specifications, moving to a different BI platform means re-running our automated migration tool against the specs, not starting a complete migration project from scratch."}},{"@type":"Question","name":"Do you work with our consultancy or systems integrator?","acceptedAnswer":{"@type":"Answer","text":"Yes. We regularly work alongside partners and in-house teams, from co-delivery to partners running our tool themselves. See engagement models and partners."}},{"@type":"Question","name":"Who owns what you produce?","acceptedAnswer":{"@type":"Answer","text":"You do. The open specifications, the regenerated artifacts, the lineage graph and the parity reports are delivered into your environment and repository."}}]}
+</script>
+
+  <script>
+    // Set theme before paint to avoid a flash. The preference is shared with
+    // the dashboard app (same origin): "bi-migrations-theme" holds
+    // 'light' | 'dark' | 'system' — 'system' (the dashboard's follow-the-OS
+    // choice) and an unset value both follow prefers-color-scheme here. The
+    // old site-only key ('theme') is read as a one-time fallback for choices
+    // made before the shared key existed.
+    (function () {
+      var t = 'light';
+      try {
+        var pref = localStorage.getItem('bi-migrations-theme');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          var legacy = localStorage.getItem('theme');
+          if (legacy === 'light' || legacy === 'dark') pref = legacy;
+        }
+        if (pref === 'light' || pref === 'dark') t = pref;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && t === 'dark') m.setAttribute('content', '#05070A');
+    })();
+  </script>
+</head>
+<body>
+  <div class="page" data-accent="teal">
+
+  <header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/method/">Method</a>
+      <div class="nav-drop">
+        <a class="nav-link" href="/platforms/">Platforms<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel">
+          <div class="nav-panel-inner nav-mega">
+            <div class="nav-col">
+              <span class="nav-col-head">Platforms</span>
+              <a class="nav-plat" href="/platforms/domo/"><span class="plat-mono plat-amber">Do</span><span class="nav-plat-text"><strong>Domo</strong><small>Source</small></span></a>
+              <a class="nav-plat" href="/platforms/tableau/"><span class="plat-mono plat-ink">Tb</span><span class="nav-plat-text"><strong>Tableau</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/power-bi/"><span class="plat-mono plat-teal">Pb</span><span class="nav-plat-text"><strong>Power BI</strong><small>Target · Source</small></span></a>
+              <a class="nav-plat" href="/platforms/looker/"><span class="plat-mono plat-ink">Lk</span><span class="nav-plat-text"><strong>Looker</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/qlik/"><span class="plat-mono plat-amber">Qk</span><span class="nav-plat-text"><strong>Qlik</strong><small>Source</small></span></a>
+            </div>
+            <div class="nav-col nav-col-routes">
+              <span class="nav-col-head">Popular migrations</span>
+              <a class="nav-route" href="/domo-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-amber">Do</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Domo to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route" href="/tableau-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-ink">Tb</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Tableau to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route-sm" href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI <span>guide</span></a>
+              <a class="nav-route-sm" href="/migration-guides/looker-to-power-bi/">Looker to Power BI <span>guide</span></a>
+            </div>
+            <a class="nav-plat-all" href="/platforms/">All supported platforms <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/case-studies/">Case Studies</a>
+      <a class="nav-link" href="/insights/">Insights</a>
+      <a class="nav-link" href="/about/">About</a>
+    </nav>
+    <button class="theme-btn theme-toggle" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-light" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg><svg class="i-dark" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg></button>
+    <div class="nav-split" id="nav-split">
+      <a class="nav-cta nav-cta-main" href="/dashboard/#/signup" data-cta="header_signup">Sign up</a>
+      <button class="nav-cta nav-cta-caret" id="auth-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Sign in options"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="auth-menu" id="auth-menu" role="menu" aria-labelledby="auth-toggle" hidden>
+        <a role="menuitem" href="/dashboard/#/signin" data-cta="header_signin"><strong>Sign in</strong><small>I already have an account</small></a>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <div class="menu-main">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/method/"><span class="menu-num">01</span>Method</a>
+        <a href="/platforms/"><span class="menu-num">02</span>Platforms</a>
+        <div class="menu-sub">
+          <a href="/platforms/domo/">Domo</a>
+          <a href="/platforms/tableau/">Tableau</a>
+          <a href="/platforms/power-bi/">Power BI</a>
+          <a href="/platforms/looker/">Looker</a>
+          <a href="/platforms/qlik/">Qlik</a>
+          <a class="menu-route" href="/domo-to-power-bi/">Domo → Power BI</a>
+          <a class="menu-route" href="/tableau-to-power-bi/">Tableau → Power BI</a>
+        </div>
+        <a href="/case-studies/"><span class="menu-num">03</span>Case Studies</a>
+        <a href="/insights/"><span class="menu-num">04</span>Insights</a>
+        <a href="/about/"><span class="menu-num">05</span>About</a>
+      </nav>
+      <div class="menu-more">
+        <div class="menu-group">
+          <span class="menu-group-head">Services</span>
+          <a href="/services/estate-assessment/">Estate assessment</a>
+          <a href="/services/full-migration/">Full migration</a>
+          <a href="/services/rationalization/">Rationalization</a>
+          <a href="/services/engagement-models/">Engagement models</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Resources</span>
+          <a href="/open-specifications/">Open specifications</a>
+          <a href="/migration-guides/">Migration guides</a>
+          <a href="/faqs/">FAQs</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Company</span>
+          <a href="/partners/">Partners</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Legal</span>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <a class="menu-signin" href="/dashboard/#/signin" data-cta="menu_signin">Sign in</a>
+      <a class="btn btn-teal" href="/dashboard/#/signup" data-cta="menu_signup">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+
+  <main>
+    <section class="subpage-hero">
+      <div class="abs sh-glow"></div>
+      <div class="abs sh-rings"></div>
+      <div class="abs sh-dots"></div>
+      <div class="wrap subpage-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">BI Migrations</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">FAQs</span>
+        </nav>
+        <h1 class="subpage-title">Questions, <em>answered.</em></h1>
+        <p class="subpage-lead">The things people most often ask before starting a BI migration with us. Can't find yours? Get in touch.</p>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <div class="prose">
+<div class="faq">
+<details class="faq-item">
+<summary><span>What do you need from us to start?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>A read-only metadata export from your current BI platform. It describes your datasets, calculations and dashboards, not the data inside them. No platform access is required for the free estate scan, and we sign a mutual NDA as standard. We’ll send platform-specific instructions for producing the export.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Which BI platforms do you support?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Our featured platforms are <a href="/platforms/domo/">Domo</a>, <a href="/platforms/tableau/">Tableau</a>, <a href="/platforms/power-bi/">Power BI</a>, <a href="/platforms/looker/">Looker</a> and <a href="/platforms/qlik/">Qlik</a> (Qlik Sense and QlikView). MicroStrategy and Cognos are also in scope as sources, and Sigma and Superset as targets. See <a href="/platforms/">supported platforms</a> for the full list.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Do you migrate Domo to Power BI?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Yes, it’s one of the routes we run most. DataSets, Magic ETL and SQL DataFlows, Beast Modes, cards and PDP policies are converted into native Power BI semantic models, DAX measures, reports and row-level security, with every metric parity-tested. See <a href="/domo-to-power-bi/">Domo to Power BI migration</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Do you migrate Tableau to Power BI?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Yes. Workbooks, data sources, extracts, calculated fields, LOD expressions, table calculations and user filters are converted into native Power BI, with every metric parity-tested. See <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a> and our guide to <a href="/migration-guides/tableau-to-power-bi/">converting Tableau calculations to DAX</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>What are "open specifications"?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Plain-text descriptions of your estate that any engineer can read: SQL for models, Airflow and Python for transformations, JSON and YAML for dashboard definitions, plus a field-level lineage graph. They live in your repository and belong to you. <a href="/open-specifications/">More on open specifications</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Is this just a SQL translator?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>No. SQL translation is one part of it. Our automated migration tool reads the whole estate (models, transformations, calculated fields, dashboards and permissions), translates it into open specifications, and then produces native artifacts on the target BI platform, with calculations rewritten in that platform’s own language.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How much of the migration is automated?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>In a typical estate, around 78% is converted by our automated migration tool with no analyst in the loop. The rest (unusual calculations, undocumented business logic, platform-specific features) is handled by our engineers, and every item is tracked in the same backlog.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How do you prove the numbers still match?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>With automated parity tests. Every migrated metric is calculated on both the source and the target for the same slices and compared. Anything outside the agreed tolerance is investigated and fixed before cutover. You receive the parity report. <a href="/risk-governance/">More on risk and governance</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>How long does a migration take?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>It depends on the size and complexity of the estate, which is exactly what the <a href="/services/estate-assessment/">estate assessment</a> measures. Across our engagements, the median time from kickoff to cutover is 11 weeks.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Do we have to freeze development during the migration?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Not for the whole project. Work is delivered in waves, and each wave has a short change window before its cutover. Changes made to the source in the meantime are picked up by a re-scan and carried into the specifications.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>What happens to dashboards nobody uses?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>We recommend retiring them rather than migrating them. Usage data from the scan shows what hasn’t been opened in a long time, and your owners decide what goes. Retired items remain in the specifications, so nothing is lost. See <a href="/services/rationalization/">rationalization</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Can we change BI platform again later?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Yes, that’s the point. Because the estate is held as open specifications, moving to a different BI platform means re-running our automated migration tool against the specs, not starting a complete migration project from scratch.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Do you work with our consultancy or systems integrator?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>Yes. We regularly work alongside partners and in-house teams, from co-delivery to partners running our tool themselves. See <a href="/services/engagement-models/">engagement models</a> and <a href="/partners/">partners</a>.</p>
+</div>
+</details>
+<details class="faq-item">
+<summary><span>Who owns what you produce?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>You do. The open specifications, the regenerated artifacts, the lineage graph and the parity reports are delivered into your environment and repository.</p>
+</div>
+</details>
+</div>
+
+<p>Still have a question? <a href="/contact/">Contact us</a> and we’ll get back to you.</p>
+
+      </div>
+      <aside class="page-aside">
+        <div class="aside-sticky">
+          <nav class="toc" aria-label="On this page" hidden>
+            <span class="toc-head">On this page</span>
+            <ol class="toc-list"></ol>
+          </nav>
+          <div class="aside-card">
+            <span class="eyebrow">Free estate scan</span>
+            <a class="btn btn-teal btn-sm" href="/dashboard/#/signup" data-cta="post_aside_signup">Sign up <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-band">
+  <div class="abs scan-grid"></div>
+  <div class="wrap cta-inner cta-inner-solo">
+    <div class="cta-side">
+      <div class="cta-actions">
+        <a class="btn btn-teal btn-wrap" href="/dashboard/#/signup" data-cta="band_signup">Ready for a project quote? Begin your Estate Scan journey (typically a 1-hour process). <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/" data-cta="band_talk">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-sitemap">
+    <div class="footer-col">
+      <span class="footer-head">Platform</span>
+      <a class="footer-link" href="/platforms/">Supported platforms</a>
+      <a class="footer-link" href="/method/">How it works</a>
+      <a class="footer-link" href="/open-specifications/">Open specifications</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Services</span>
+      <a class="footer-link" href="/services/estate-assessment/">Estate assessment</a>
+      <a class="footer-link" href="/services/full-migration/">Full migration</a>
+      <a class="footer-link" href="/services/rationalization/">Rationalization</a>
+      <a class="footer-link" href="/services/engagement-models/">Engagement models</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Resources</span>
+      <a class="footer-link" href="/case-studies/">Case Studies</a>
+      <a class="footer-link" href="/insights/">Insights</a>
+      <a class="footer-link" href="/migration-guides/">Migration guides</a>
+      <a class="footer-link" href="/faqs/">FAQs</a>
+      <a class="footer-link footer-link-cta" href="/dashboard/#/signup">Sign up →</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Company</span>
+      <a class="footer-link" href="/about/">About us</a>
+      <a class="footer-link" href="/partners/">Partners</a>
+      <a class="footer-link" href="/contact/">Contact</a>
+      <a class="footer-link" href="/dashboard/#/signin">Sign in</a>
+    </div>
+  </div>
+  <div class="wrap footer-routes">
+    <span class="footer-head">Popular migrations</span>
+    <div class="footer-routes-links">
+      <a href="/domo-to-power-bi/">Domo to Power BI migration</a>
+      <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a>
+      <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI migration guide</a>
+      <a href="/migration-guides/looker-to-power-bi/">Looker to Power BI migration guide</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">BI<span>/</span>Migrations</div>
+  <div class="wrap footer-bar">
+    <a class="footer-brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <div class="footer-legal">
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://toolradar.com/tools/bi-migrations">BI Migrations on Toolradar</a>
+      <span>© 2026 BI Migrations, LLC</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+  <script src="/assets/js/main.js?v=1796818343" defer></script>
+  <script>
+    // Preview build only: forms are switched off, so say so instead of posting anywhere.
+    document.addEventListener('submit', function (e) {
+      if (!e.target.matches || !e.target.matches('form[data-contact-form]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var status = e.target.querySelector('.form-status');
+      if (status) { status.textContent = 'Forms are switched off in the preview. Nothing was sent.'; status.classList.add('is-error'); }
+    }, true);
+  </script>
+</body>
+</html>

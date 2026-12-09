@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796818343">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Qlik’s {1} ignores selections, not the axis | BI Migrations</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Qlik’s {1} ignores selections, not the axis" />
+<meta name="author" content="Amy Loomis" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it." />
+<meta name="twitter:description" property="og:description" content="Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it." />
+<link rel="canonical" href="https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/" />
+<meta property="og:url" content="https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/" />
+<meta property="og:site_name" content="BI Migrations" />
+<meta property="og:image" content="https://preview.bimigrations.com/assets/img/og/qlik-set-analysis-identifier.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-27T00:00:00+05:30" />
+<meta property="article:modified_time" content="2026-10-27T00:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://preview.bimigrations.com/assets/img/og/qlik-set-analysis-identifier.png" />
+<meta name="twitter:title" content="Qlik’s {1} ignores selections, not the axis" />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@Amy Loomis" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Amy Loomis"},"dateModified":"2026-10-27T00:00:00+05:30","datePublished":"2026-10-27T00:00:00+05:30","description":"Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it.","headline":"Qlik’s {1} ignores selections, not the axis","image":"https://preview.bimigrations.com/assets/img/og/qlik-set-analysis-identifier.png","url":"https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://preview.bimigrations.com/feed.xml" title="BI Migrations" />
+  <meta name="robots" content="noindex, nofollow">
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"BI Migrations","item":"https://preview.bimigrations.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://preview.bimigrations.com/insights/"},{"@type":"ListItem","position":3,"name":"Qlik's {1} ignores selections, not the axis","item":"https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/#article","headline":"Qlik's {1} ignores selections, not the axis","description":"Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it.","url":"https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/","mainEntityOfPage":{"@type":"WebPage","@id":"https://preview.bimigrations.com/insights/qlik-set-analysis-identifier/"},"datePublished":"2026-10-27T00:00:00+05:30","dateModified":"2026-10-27T00:00:00+05:30","inLanguage":"en","image":"https://preview.bimigrations.com/assets/img/og/qlik-set-analysis-identifier.png","author":{"@type":"Person","name":"Amy Loomis","url":"https://preview.bimigrations.com/about/"},"publisher":{"@type":"Organization","@id":"https://preview.bimigrations.com/#organization","name":"BI Migrations","logo":{"@type":"ImageObject","url":"https://preview.bimigrations.com/assets/img/logo.png"}},"isPartOf":{"@id":"https://preview.bimigrations.com/insights/#blog"}}
+</script>
+
+  <script>
+    // Set theme before paint to avoid a flash. The preference is shared with
+    // the dashboard app (same origin): "bi-migrations-theme" holds
+    // 'light' | 'dark' | 'system' — 'system' (the dashboard's follow-the-OS
+    // choice) and an unset value both follow prefers-color-scheme here. The
+    // old site-only key ('theme') is read as a one-time fallback for choices
+    // made before the shared key existed.
+    (function () {
+      var t = 'light';
+      try {
+        var pref = localStorage.getItem('bi-migrations-theme');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          var legacy = localStorage.getItem('theme');
+          if (legacy === 'light' || legacy === 'dark') pref = legacy;
+        }
+        if (pref === 'light' || pref === 'dark') t = pref;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && t === 'dark') m.setAttribute('content', '#05070A');
+    })();
+  </script>
+</head>
+<body>
+  <div class="page" data-accent="teal">
+
+  <header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/method/">Method</a>
+      <div class="nav-drop">
+        <a class="nav-link" href="/platforms/">Platforms<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel">
+          <div class="nav-panel-inner nav-mega">
+            <div class="nav-col">
+              <span class="nav-col-head">Platforms</span>
+              <a class="nav-plat" href="/platforms/domo/"><span class="plat-mono plat-amber">Do</span><span class="nav-plat-text"><strong>Domo</strong><small>Source</small></span></a>
+              <a class="nav-plat" href="/platforms/tableau/"><span class="plat-mono plat-ink">Tb</span><span class="nav-plat-text"><strong>Tableau</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/power-bi/"><span class="plat-mono plat-teal">Pb</span><span class="nav-plat-text"><strong>Power BI</strong><small>Target · Source</small></span></a>
+              <a class="nav-plat" href="/platforms/looker/"><span class="plat-mono plat-ink">Lk</span><span class="nav-plat-text"><strong>Looker</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/qlik/"><span class="plat-mono plat-amber">Qk</span><span class="nav-plat-text"><strong>Qlik</strong><small>Source</small></span></a>
+            </div>
+            <div class="nav-col nav-col-routes">
+              <span class="nav-col-head">Popular migrations</span>
+              <a class="nav-route" href="/domo-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-amber">Do</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Domo to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route" href="/tableau-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-ink">Tb</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Tableau to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route-sm" href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI <span>guide</span></a>
+              <a class="nav-route-sm" href="/migration-guides/looker-to-power-bi/">Looker to Power BI <span>guide</span></a>
+            </div>
+            <a class="nav-plat-all" href="/platforms/">All supported platforms <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/case-studies/">Case Studies</a>
+      <a class="nav-link is-active" href="/insights/" aria-current="true">Insights</a>
+      <a class="nav-link" href="/about/">About</a>
+    </nav>
+    <button class="theme-btn theme-toggle" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-light" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg><svg class="i-dark" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg></button>
+    <div class="nav-split" id="nav-split">
+      <a class="nav-cta nav-cta-main" href="/dashboard/#/signup" data-cta="header_signup">Sign up</a>
+      <button class="nav-cta nav-cta-caret" id="auth-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Sign in options"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="auth-menu" id="auth-menu" role="menu" aria-labelledby="auth-toggle" hidden>
+        <a role="menuitem" href="/dashboard/#/signin" data-cta="header_signin"><strong>Sign in</strong><small>I already have an account</small></a>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <div class="menu-main">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/method/"><span class="menu-num">01</span>Method</a>
+        <a href="/platforms/"><span class="menu-num">02</span>Platforms</a>
+        <div class="menu-sub">
+          <a href="/platforms/domo/">Domo</a>
+          <a href="/platforms/tableau/">Tableau</a>
+          <a href="/platforms/power-bi/">Power BI</a>
+          <a href="/platforms/looker/">Looker</a>
+          <a href="/platforms/qlik/">Qlik</a>
+          <a class="menu-route" href="/domo-to-power-bi/">Domo → Power BI</a>
+          <a class="menu-route" href="/tableau-to-power-bi/">Tableau → Power BI</a>
+        </div>
+        <a href="/case-studies/"><span class="menu-num">03</span>Case Studies</a>
+        <a href="/insights/"><span class="menu-num">04</span>Insights</a>
+        <a href="/about/"><span class="menu-num">05</span>About</a>
+      </nav>
+      <div class="menu-more">
+        <div class="menu-group">
+          <span class="menu-group-head">Services</span>
+          <a href="/services/estate-assessment/">Estate assessment</a>
+          <a href="/services/full-migration/">Full migration</a>
+          <a href="/services/rationalization/">Rationalization</a>
+          <a href="/services/engagement-models/">Engagement models</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Resources</span>
+          <a href="/open-specifications/">Open specifications</a>
+          <a href="/migration-guides/">Migration guides</a>
+          <a href="/faqs/">FAQs</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Company</span>
+          <a href="/partners/">Partners</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Legal</span>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <a class="menu-signin" href="/dashboard/#/signin" data-cta="menu_signin">Sign in</a>
+      <a class="btn btn-teal" href="/dashboard/#/signup" data-cta="menu_signup">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+
+  <main>
+    <section class="subpage-hero">
+      <div class="abs sh-glow"></div>
+      <div class="abs sh-rings"></div>
+      <div class="abs sh-dots"></div>
+      <div class="wrap subpage-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">BI Migrations</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="/insights/">Insights</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">Qlik's {1} ignores selections, not the axis</span>
+        </nav>
+        <h1 class="subpage-title">Set analysis edits the <em>selection.</em> CALCULATE edits everything.</h1>
+        <p class="subpage-lead">Qlik set analysis to DAX looks like a one-to-one swap until a set sits under a chart axis. Where {1} and a plain modifier change meaning, and how to test it.</p>
+        <div class="subpage-meta">
+          <span class="dot dot-teal"></span><span class="byline-name">Amy Loomis</span><span aria-hidden="true">·</span>
+          <time datetime="2026-10-27T00:00:00+05:30">27 October 2026</time>
+          <span aria-hidden="true">·</span>5 min read
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <div class="prose">
+<p>Here is a Qlik measure that migrates badly while looking like the easiest thing in the app: <code class="language-plaintext highlighter-rouge">Sum({1} Sales)</code>. Put it in a chart by region and it returns each region’s sales, ignoring whatever the user has selected. Qlik’s documentation puts it as total sales “disregarding selections but not the dimension.”</p>
+
+<p>Port it the way most checklists say to, as <code class="language-plaintext highlighter-rouge">CALCULATE(SUM(Sales[Amount]), ALL(Sales))</code>, and the visual may show the grand total on every row. Or it may show the right regional figures. Which one you get depends on where the Region column lives in the model, and nothing in the Qlik expression tells you.</p>
+
+<h2 id="what-does-a-set-expression-actually-have">What does a set expression actually have?</h2>
+
+<p>Two layers. The first is the identifier, which names a starting set of records. <code class="language-plaintext highlighter-rouge">1</code> is every record in the app, <code class="language-plaintext highlighter-rouge">$</code> is the current selection, <code class="language-plaintext highlighter-rouge">$1</code> is the previous selection, and a bookmark name points at a saved one. The second is the modifiers in angle brackets, which edit that set: <code class="language-plaintext highlighter-rouge">{$&lt;Year={2021}&gt;}</code> means the current selection with Year changed to 2021.</p>
+
+<p>Then the chart does its own thing. Each row of a chart is a dimension value, and the aggregation runs over the set intersected with that value. Selections, set, dimension: three separate inputs.</p>
+
+<p>Power BI has one input. A slicer, a row header and a column header all arrive as filters on the same filter context, and <code class="language-plaintext highlighter-rouge">CALCULATE</code> edits that context. Microsoft’s description of the filter modifiers shows how it thinks about the job: <code class="language-plaintext highlighter-rouge">REMOVEFILTERS</code> and <code class="language-plaintext highlighter-rouge">ALL</code> work on columns or tables, <code class="language-plaintext highlighter-rouge">ALLEXCEPT</code> removes everything but the columns you name, <code class="language-plaintext highlighter-rouge">KEEPFILTERS</code> adds a filter without removing the existing ones on the same column. None of them is described in terms of where a filter came from.</p>
+
+<p>That is the whole migration problem in one sentence. Qlik lets you say “ignore the selections.” DAX makes you say which columns.</p>
+
+<h2 id="where-does-it-change-meaning">Where does it change meaning?</h2>
+
+<p>Three places, none of them exotic.</p>
+
+<p><strong><code class="language-plaintext highlighter-rouge">{1}</code> under an axis.</strong> Qlik drops the selections and keeps the axis. <code class="language-plaintext highlighter-rouge">ALL</code> on a table drops every filter on that table’s columns, axis included, if the axis column is one of them. If Region sits in a separate dimension table that is related to Sales, <code class="language-plaintext highlighter-rouge">ALL(Sales)</code> leaves the axis filter alone and the result looks right. Rearrange the model, move the column, or put a different field on the axis, and it silently changes. The safe version names what to clear: <code class="language-plaintext highlighter-rouge">REMOVEFILTERS</code> on the columns the slicers use, or <code class="language-plaintext highlighter-rouge">ALLEXCEPT</code> with the columns the visual groups by. Both need someone to decide which columns those are.</p>
+
+<p><strong>A plain modifier under an axis.</strong> <code class="language-plaintext highlighter-rouge">{$&lt;Year={2021}&gt;}</code> replaces the Year selection. The direct DAX translation, <code class="language-plaintext highlighter-rouge">CALCULATE(SUM(Sales[Amount]), 'Date'[Year] = 2021)</code>, replaces the Year filter too, and Microsoft’s documentation says that when the column is already in the filter context, the existing filters “are overwritten by the new filters.” Put Year on the axis and every row shows 2021. If the Qlik chart behaves the other way for your measure, the one that respects the axis, the DAX that matches it is <code class="language-plaintext highlighter-rouge">KEEPFILTERS('Date'[Year] = 2021)</code>. I have only Qlik’s sentence about <code class="language-plaintext highlighter-rouge">{1}</code> to go on, so run this case against your own app and compare before you pick.</p>
+
+<p><strong><code class="language-plaintext highlighter-rouge">ALLSELECTED</code> as a stand-in.</strong> It is the function people reach for, because the name sounds like selections. Microsoft’s definition is close to the reverse of <code class="language-plaintext highlighter-rouge">{1}</code>: it ignores filters applied inside the query (the rows and columns of the visual) and keeps filters that come from outside it, such as slicers. Qlik’s <code class="language-plaintext highlighter-rouge">{1}</code> drops the selections and keeps the axis. <code class="language-plaintext highlighter-rouge">ALLSELECTED</code> drops the axis and keeps the slicers. It has a proper use, visual totals and percent of visible total. It is not the translation of <code class="language-plaintext highlighter-rouge">{1}</code>.</p>
+
+<p>One more category has no clean target. Set operators can build sets like <code class="language-plaintext highlighter-rouge">{1-$}</code>, everything except the current selection. Qlik’s own documentation says a set like that cannot always be defined by a selection, and that a measure built on it cannot always be attributed to the right dimension value when the data model has many tables. If the source behavior is that loosely defined, a literal port will not be exact either. Rewrite those from the business question, not the expression.</p>
+
+<h2 id="how-do-you-test-it">How do you test it?</h2>
+
+<p>Not on a clean app. This is the part I would underline. With nothing selected, <code class="language-plaintext highlighter-rouge">{1}</code> and <code class="language-plaintext highlighter-rouge">{$}</code> return the same records, so an unfiltered comparison between the Qlik chart and the Power BI visual passes even when the translation is wrong. The difference only exists once someone picks a value.</p>
+
+<p>Build the test around that:</p>
+
+<ol>
+  <li>List every measure with a set expression. Record the identifier, the fields it modifies, and every chart where it is used with its dimensions.</li>
+  <li>For each, pick a selection that should matter (a region, a year, a product line) and one that should not.</li>
+  <li>Export the Qlik chart grouped by its real dimensions, with the selection on. Do the same from Power BI with the equivalent slicer on.</li>
+  <li>Compare cell by cell, not by grand total. A total can match while every row is off, because rows that are wrong in opposite directions cancel.</li>
+</ol>
+
+<p>That is the argument in <a href="/insights/proving-parity/">proving parity after a BI migration</a>, applied to one construct. The same habit catches the calculation differences in <a href="/insights/tableau-table-calculations-live-in-the-view/">Tableau table calculations</a>, where the problem is also that the meaning lived in the view, not the formula.</p>
+
+<p>Our <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI guide</a> says simple set expressions translate directly to <code class="language-plaintext highlighter-rouge">CALCULATE</code>, and for the modifier that is true. The identifier and the axis are the part that is not direct, and they are the part to put in the plan. The <a href="/platforms/qlik/">Qlik platform page</a> lists what else needs care.</p>
+
+<p>Qlik’s model lets a user say “ignore my selections.” Power BI makes you name the columns. The names are the work. The data layer under the app is the other half of a Qlik move: <a href="/insights/power-bi-has-no-qvd/">Power BI has no QVD</a>, so decide who owns it first.</p>
+
+<div class="author-note">
+  <span class="plat-mono plat-ink author-avatar" aria-hidden="true">AL</span>
+  <div>
+    <strong>Amy Loomis</strong><span class="author-role">BI implementations, BI Migrations</span>
+    <p>Amy Loomis writes about BI implementations for BI Migrations: migrations, semantic layers, warehouse modeling, and the gap between a vendor demo and an estate with 800 dashboards in it.</p>
+  </div>
+</div>
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="/insights/domo-renewal-exit-price/" rel="prev">
+    <span class="post-nav-label"><span aria-hidden="true">←</span> Previous</span>
+    <strong>Your Domo renewal needs an exit price</strong>
+  </a>
+  <a class="post-nav-link post-nav-next" href="/insights/power-bi-storage-mode-before-migrating/" rel="next">
+    <span class="post-nav-label">Next <span aria-hidden="true">→</span></span>
+    <strong>Choose a Power BI storage mode before you migrate</strong>
+  </a>
+</nav>
+
+      </div>
+      <aside class="page-aside">
+        <div class="aside-sticky">
+          <nav class="toc" aria-label="On this page" hidden>
+            <span class="toc-head">On this page</span>
+            <ol class="toc-list"></ol>
+          </nav>
+          <div class="aside-card">
+            <span class="eyebrow">Free estate scan</span>
+            <a class="btn btn-teal btn-sm" href="/dashboard/#/signup" data-cta="post_aside_signup">Sign up <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-band">
+  <div class="abs scan-grid"></div>
+  <div class="wrap cta-inner cta-inner-solo">
+    <div class="cta-side">
+      <div class="cta-actions">
+        <a class="btn btn-teal btn-wrap" href="/dashboard/#/signup" data-cta="band_signup">Ready for a project quote? Begin your Estate Scan journey (typically a 1-hour process). <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/" data-cta="band_talk">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-sitemap">
+    <div class="footer-col">
+      <span class="footer-head">Platform</span>
+      <a class="footer-link" href="/platforms/">Supported platforms</a>
+      <a class="footer-link" href="/method/">How it works</a>
+      <a class="footer-link" href="/open-specifications/">Open specifications</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Services</span>
+      <a class="footer-link" href="/services/estate-assessment/">Estate assessment</a>
+      <a class="footer-link" href="/services/full-migration/">Full migration</a>
+      <a class="footer-link" href="/services/rationalization/">Rationalization</a>
+      <a class="footer-link" href="/services/engagement-models/">Engagement models</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Resources</span>
+      <a class="footer-link" href="/case-studies/">Case Studies</a>
+      <a class="footer-link" href="/insights/">Insights</a>
+      <a class="footer-link" href="/migration-guides/">Migration guides</a>
+      <a class="footer-link" href="/faqs/">FAQs</a>
+      <a class="footer-link footer-link-cta" href="/dashboard/#/signup">Sign up →</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Company</span>
+      <a class="footer-link" href="/about/">About us</a>
+      <a class="footer-link" href="/partners/">Partners</a>
+      <a class="footer-link" href="/contact/">Contact</a>
+      <a class="footer-link" href="/dashboard/#/signin">Sign in</a>
+    </div>
+  </div>
+  <div class="wrap footer-routes">
+    <span class="footer-head">Popular migrations</span>
+    <div class="footer-routes-links">
+      <a href="/domo-to-power-bi/">Domo to Power BI migration</a>
+      <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a>
+      <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI migration guide</a>
+      <a href="/migration-guides/looker-to-power-bi/">Looker to Power BI migration guide</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">BI<span>/</span>Migrations</div>
+  <div class="wrap footer-bar">
+    <a class="footer-brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <div class="footer-legal">
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://toolradar.com/tools/bi-migrations">BI Migrations on Toolradar</a>
+      <span>© 2026 BI Migrations, LLC</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+  <script src="/assets/js/main.js?v=1796818343" defer></script>
+  <script>
+    // Preview build only: forms are switched off, so say so instead of posting anywhere.
+    document.addEventListener('submit', function (e) {
+      if (!e.target.matches || !e.target.matches('form[data-contact-form]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var status = e.target.querySelector('.form-status');
+      if (status) { status.textContent = 'Forms are switched off in the preview. Nothing was sent.'; status.classList.add('is-error'); }
+    }, true);
+  </script>
+</body>
+</html>

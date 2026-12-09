@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EEE6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796818343">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Domo alerts are shared. Power BI dashboard alerts are private. | BI Migrations</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Domo alerts are shared. Power BI dashboard alerts are private." />
+<meta name="author" content="Amy Loomis" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate." />
+<meta name="twitter:description" property="og:description" content="Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate." />
+<link rel="canonical" href="https://preview.bimigrations.com/insights/domo-alerts-are-shared/" />
+<meta property="og:url" content="https://preview.bimigrations.com/insights/domo-alerts-are-shared/" />
+<meta property="og:site_name" content="BI Migrations" />
+<meta property="og:image" content="https://preview.bimigrations.com/assets/img/og/domo-alerts-are-shared.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-23T00:00:00+05:30" />
+<meta property="article:modified_time" content="2026-11-23T00:00:00+05:30" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://preview.bimigrations.com/assets/img/og/domo-alerts-are-shared.png" />
+<meta name="twitter:title" content="Domo alerts are shared. Power BI dashboard alerts are private." />
+<meta name="twitter:site" content="@" />
+<meta name="twitter:creator" content="@Amy Loomis" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Amy Loomis"},"dateModified":"2026-11-23T00:00:00+05:30","datePublished":"2026-11-23T00:00:00+05:30","description":"Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate.","headline":"Domo alerts are shared. Power BI dashboard alerts are private.","image":"https://preview.bimigrations.com/assets/img/og/domo-alerts-are-shared.png","url":"https://preview.bimigrations.com/insights/domo-alerts-are-shared/"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://preview.bimigrations.com/feed.xml" title="BI Migrations" />
+  <meta name="robots" content="noindex, nofollow">
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"BI Migrations","item":"https://preview.bimigrations.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://preview.bimigrations.com/insights/"},{"@type":"ListItem","position":3,"name":"Domo alerts are shared. Power BI dashboard alerts are private.","item":"https://preview.bimigrations.com/insights/domo-alerts-are-shared/"}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://preview.bimigrations.com/insights/domo-alerts-are-shared/#article","headline":"Domo alerts are shared. Power BI dashboard alerts are private.","description":"Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate.","url":"https://preview.bimigrations.com/insights/domo-alerts-are-shared/","mainEntityOfPage":{"@type":"WebPage","@id":"https://preview.bimigrations.com/insights/domo-alerts-are-shared/"},"datePublished":"2026-11-23T00:00:00+05:30","dateModified":"2026-11-23T00:00:00+05:30","inLanguage":"en","image":"https://preview.bimigrations.com/assets/img/og/domo-alerts-are-shared.png","author":{"@type":"Person","name":"Amy Loomis","url":"https://preview.bimigrations.com/about/"},"publisher":{"@type":"Organization","@id":"https://preview.bimigrations.com/#organization","name":"BI Migrations","logo":{"@type":"ImageObject","url":"https://preview.bimigrations.com/assets/img/logo.png"}},"isPartOf":{"@id":"https://preview.bimigrations.com/insights/#blog"}}
+</script>
+
+  <script>
+    // Set theme before paint to avoid a flash. The preference is shared with
+    // the dashboard app (same origin): "bi-migrations-theme" holds
+    // 'light' | 'dark' | 'system' — 'system' (the dashboard's follow-the-OS
+    // choice) and an unset value both follow prefers-color-scheme here. The
+    // old site-only key ('theme') is read as a one-time fallback for choices
+    // made before the shared key existed.
+    (function () {
+      var t = 'light';
+      try {
+        var pref = localStorage.getItem('bi-migrations-theme');
+        if (pref !== 'light' && pref !== 'dark' && pref !== 'system') {
+          var legacy = localStorage.getItem('theme');
+          if (legacy === 'light' || legacy === 'dark') pref = legacy;
+        }
+        if (pref === 'light' || pref === 'dark') t = pref;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && t === 'dark') m.setAttribute('content', '#05070A');
+    })();
+  </script>
+</head>
+<body>
+  <div class="page" data-accent="teal">
+
+  <header class="site-header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="/method/">Method</a>
+      <div class="nav-drop">
+        <a class="nav-link" href="/platforms/">Platforms<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-panel">
+          <div class="nav-panel-inner nav-mega">
+            <div class="nav-col">
+              <span class="nav-col-head">Platforms</span>
+              <a class="nav-plat" href="/platforms/domo/"><span class="plat-mono plat-amber">Do</span><span class="nav-plat-text"><strong>Domo</strong><small>Source</small></span></a>
+              <a class="nav-plat" href="/platforms/tableau/"><span class="plat-mono plat-ink">Tb</span><span class="nav-plat-text"><strong>Tableau</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/power-bi/"><span class="plat-mono plat-teal">Pb</span><span class="nav-plat-text"><strong>Power BI</strong><small>Target · Source</small></span></a>
+              <a class="nav-plat" href="/platforms/looker/"><span class="plat-mono plat-ink">Lk</span><span class="nav-plat-text"><strong>Looker</strong><small>Source · Target</small></span></a>
+              <a class="nav-plat" href="/platforms/qlik/"><span class="plat-mono plat-amber">Qk</span><span class="nav-plat-text"><strong>Qlik</strong><small>Source</small></span></a>
+            </div>
+            <div class="nav-col nav-col-routes">
+              <span class="nav-col-head">Popular migrations</span>
+              <a class="nav-route" href="/domo-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-amber">Do</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Domo to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route" href="/tableau-to-power-bi/"><span class="route-pair route-pair-sm" aria-hidden="true"><span class="plat-mono plat-ink">Tb</span><span class="route-arrow">→</span><span class="plat-mono plat-teal">Pb</span></span><strong>Tableau to Power BI</strong><small>Migration service</small></a>
+              <a class="nav-route-sm" href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI <span>guide</span></a>
+              <a class="nav-route-sm" href="/migration-guides/looker-to-power-bi/">Looker to Power BI <span>guide</span></a>
+            </div>
+            <a class="nav-plat-all" href="/platforms/">All supported platforms <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/case-studies/">Case Studies</a>
+      <a class="nav-link is-active" href="/insights/" aria-current="true">Insights</a>
+      <a class="nav-link" href="/about/">About</a>
+    </nav>
+    <button class="theme-btn theme-toggle" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-light" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg><svg class="i-dark" viewBox="12.5 10.5 16 17" width="16" height="17" fill="currentColor" aria-hidden="true"><path d="M19 11H22V12H19ZM18 12H24V13H18ZM16 13H20V14H16ZM22 13H26V14H22ZM14 14H19V15H14ZM24 14H28V15H24ZM13 15H17V16H13ZM26 15H29V16H26ZM13 16H18V17H13ZM24 16H29V17H24ZM15 17H20V18H15ZM22 17H27V18H22ZM17 18H25V19H17ZM27 18H28V19H27ZM13 19H16V20H13ZM19 19H23V20H19ZM26 19H29V20H26ZM14 20H18V21H14ZM24 20H28V21H24ZM16 21H20V22H16ZM22 21H27V22H22ZM13 22H16V23H13ZM18 22H25V23H18ZM26 22H29V23H26ZM13 23H18V24H13ZM19 23H23V24H19ZM24 23H29V24H24ZM15 24H19V25H15ZM22 24H27V25H22ZM17 25H25V26H17ZM19 26H23V27H19ZM21 27H22V28H21Z"/></svg></button>
+    <div class="nav-split" id="nav-split">
+      <a class="nav-cta nav-cta-main" href="/dashboard/#/signup" data-cta="header_signup">Sign up</a>
+      <button class="nav-cta nav-cta-caret" id="auth-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Sign in options"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <div class="auth-menu" id="auth-menu" role="menu" aria-labelledby="auth-toggle" hidden>
+        <a role="menuitem" href="/dashboard/#/signin" data-cta="header_signin"><strong>Sign in</strong><small>I already have an account</small></a>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <div class="menu-main">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/method/"><span class="menu-num">01</span>Method</a>
+        <a href="/platforms/"><span class="menu-num">02</span>Platforms</a>
+        <div class="menu-sub">
+          <a href="/platforms/domo/">Domo</a>
+          <a href="/platforms/tableau/">Tableau</a>
+          <a href="/platforms/power-bi/">Power BI</a>
+          <a href="/platforms/looker/">Looker</a>
+          <a href="/platforms/qlik/">Qlik</a>
+          <a class="menu-route" href="/domo-to-power-bi/">Domo → Power BI</a>
+          <a class="menu-route" href="/tableau-to-power-bi/">Tableau → Power BI</a>
+        </div>
+        <a href="/case-studies/"><span class="menu-num">03</span>Case Studies</a>
+        <a href="/insights/"><span class="menu-num">04</span>Insights</a>
+        <a href="/about/"><span class="menu-num">05</span>About</a>
+      </nav>
+      <div class="menu-more">
+        <div class="menu-group">
+          <span class="menu-group-head">Services</span>
+          <a href="/services/estate-assessment/">Estate assessment</a>
+          <a href="/services/full-migration/">Full migration</a>
+          <a href="/services/rationalization/">Rationalization</a>
+          <a href="/services/engagement-models/">Engagement models</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Resources</span>
+          <a href="/open-specifications/">Open specifications</a>
+          <a href="/migration-guides/">Migration guides</a>
+          <a href="/faqs/">FAQs</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Company</span>
+          <a href="/partners/">Partners</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="menu-group">
+          <span class="menu-group-head">Legal</span>
+          <a href="/security/">Security</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-foot">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+      <a class="menu-signin" href="/dashboard/#/signin" data-cta="menu_signin">Sign in</a>
+      <a class="btn btn-teal" href="/dashboard/#/signup" data-cta="menu_signup">Sign up <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+
+  <main>
+    <section class="subpage-hero">
+      <div class="abs sh-glow"></div>
+      <div class="abs sh-rings"></div>
+      <div class="abs sh-dots"></div>
+      <div class="wrap subpage-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">BI Migrations</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a href="/insights/">Insights</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span class="crumb-current" aria-current="page">Domo alerts are shared. Power BI dashboard alerts are private.</span>
+        </nav>
+        <h1 class="subpage-title">A Domo alert can notify a team. A Power BI dashboard alert only <em>notifies you</em>.</h1>
+        <p class="subpage-lead">Domo alerts go to groups and can trigger a webhook or task. Power BI dashboard alerts are private to their creator. Inventory alerts before you migrate.</p>
+        <div class="subpage-meta">
+          <span class="dot dot-teal"></span><span class="byline-name">Amy Loomis</span><span aria-hidden="true">·</span>
+          <time datetime="2026-11-23T00:00:00+05:30">23 November 2026</time>
+          <span aria-hidden="true">·</span>5 min read
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap page-body">
+      <div class="prose">
+<p>Open any Domo to Power BI mapping table and you will find a row that reads “Alerts: data alerts and subscriptions”. <a href="/domo-to-power-bi/">Ours has one</a>. It is a fair summary and a dangerous one, because it makes two different things sound like the same thing.</p>
+
+<p>The difference is who owns the alert and who hears it.</p>
+
+<h2 id="a-domo-alert-is-a-shared-object">A Domo alert is a shared object</h2>
+
+<p>When someone sets an alert on a Domo card, they pick a metric, a condition and a value. The condition can be a threshold, or a change: “changes by”, “increases by”, “decreases by”. They pick how often Domo checks: every time the data updates, hourly, daily, weekly or monthly. Then comes the part that matters for a migration. They share it.</p>
+
+<p>Domo’s documentation says an alert can be shared with users, with groups and with Buzz conversations, and that those people get a notification every time it triggers. Sharing also gives them access to the card the alert hangs on. The alert can carry an action too: a webhook to a third-party system, a task in Projects &amp; Tasks, a workflow, or a scheduled report.</p>
+
+<p>So one alert can mean “the whole collections team gets an email when overdue balance passes a number, and a task lands in the finance project”. Nobody calls that an integration. It is just something a person set up one afternoon.</p>
+
+<h2 id="a-power-bi-dashboard-alert-is-private">A Power BI dashboard alert is private</h2>
+
+<p>Microsoft’s documentation for dashboard alerts is equally plain: “Only you can see the alerts you set, even if you share your dashboard.” The dashboard owner cannot see the alerts you set on your view of their dashboard.</p>
+
+<p>The list of other limits is short and specific. You can only set alerts on tiles pinned from report visuals, and only on gauges, KPIs and cards. They work on numeric data, not on card tiles with date or time measures, and only on refreshed data. Notifications go to your Notification center and, optionally, email. You can create up to 250 alerts across all your models. They are not available in Power BI Desktop. And they do not support co-ownership: to hand one to someone else, you create a new alert, and if it feeds a Power Automate flow, you recreate the flow.</p>
+
+<p>Microsoft does document an integration between data alerts and Power Automate, so the action half is not missing. But the notification half is personal by design.</p>
+
+<h2 id="the-shared-version-lives-somewhere-else">The shared version lives somewhere else</h2>
+
+<p>Power BI’s answer for alerts that more than one person should hear is a different feature. Alerts on <strong>reports</strong> (not dashboards) are created with the Set alert button and stored as rules in Fabric Activator. They can send to Teams or email, to the users you name. The prerequisites are real: a workspace with Fabric capacity enabled, edit access to the report, and a tenant setting your admin has to allow. Two more details to know before you promise a replacement. The alert uses the filters in place when you created it, and changing the visual’s filters later has no effect on the alert logic. And once you edit a rule in Activator, you can no longer edit it in the report.</p>
+
+<p>That is a fine feature. It is also a different object, with a different owner, a different place to find it and a different bill of prerequisites from the thing it replaces. “Alerts map to data alerts” is not wrong. It is just the first sentence of the plan.</p>
+
+<h2 id="what-to-write-down-for-each-alert">What to write down for each alert</h2>
+
+<p>Before anything moves, list every Domo alert and record seven things:</p>
+
+<ol>
+  <li><strong>The metric and condition.</strong> Threshold, or change? Is it on the card’s Summary Number? Some chart types only allow alerts on a Summary Number, which tells you what the alert was really watching.</li>
+  <li><strong>The owner.</strong> Whoever created it. They may have left.</li>
+  <li><strong>Who is notified.</strong> Users, groups, Buzz conversations. To share an alert with a group on a PDP-protected DataSet, Domo requires a PDP policy set for that group, so <a href="/insights/who-skips-pdp/">the security setup</a> is part of the alert.</li>
+  <li><strong>The attached action.</strong> Webhook, task, workflow, scheduled report, or none.</li>
+  <li><strong>The frequency</strong>, and whether “keep sending notifications while in a triggered state” is ticked. Power BI’s dashboard alerts check at a one hour or 24-hour threshold and do not repeat for an unchanged value, so a Domo alert that kept repeating may behave differently after the move. Alerts also only fire on refreshed data, and <a href="/insights/domo-triggers-vs-power-bi-clock/">what triggers a refresh changes</a> when you leave Domo.</li>
+  <li><strong>Filtered or unfiltered.</strong> Domo lets the author choose whether the alert honors the card’s filters. Write down which they chose.</li>
+  <li><strong>Whether anyone would notice if it stopped.</strong> Ask the people on the recipient list. This is the one question nobody can answer from an export.</li>
+</ol>
+
+<p>Then decide, alert by alert, where it lands: a private dashboard alert, an Activator rule on a report, a Power Automate flow, or nowhere because nobody wants it any more. Some will land on “nobody wants it”. That is a result, not a failure.</p>
+
+<p>Buzz is the one you will have to decide on by hand. Power BI’s documented notification channels for report alerts are Teams and email. Whether a Buzz conversation becomes a Teams channel is a choice about how a team talks, and no mapping table can make it.</p>
+
+<h2 id="why-this-belongs-in-the-estate-review">Why this belongs in the estate review</h2>
+
+<p>A broken dashboard gets reported. A missing alert does not, because the whole point of an alert is that nobody is looking. The first sign that one was lost is the thing it would have warned about.</p>
+
+<p>I would not count a migration as finished until someone has read the list of alerts aloud to the people on it.</p>
+
+<div class="author-note">
+  <span class="plat-mono plat-ink author-avatar" aria-hidden="true">AL</span>
+  <div>
+    <strong>Amy Loomis</strong><span class="author-role">BI implementations, BI Migrations</span>
+    <p>Amy Loomis writes about BI implementations for BI Migrations: migrations, semantic layers, warehouse modeling, and the gap between a vendor demo and an estate with 800 dashboards in it.</p>
+  </div>
+</div>
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link" href="/insights/tableau-converter-claims-compared/" rel="prev">
+    <span class="post-nav-label"><span aria-hidden="true">←</span> Previous</span>
+    <strong>Tableau converters quote a percentage. Of what?</strong>
+  </a>
+  <a class="post-nav-link post-nav-next" href="/insights/power-bi-has-no-qvd/" rel="next">
+    <span class="post-nav-label">Next <span aria-hidden="true">→</span></span>
+    <strong>Power BI has no QVD. Decide who owns the layer before you migrate.</strong>
+  </a>
+</nav>
+
+      </div>
+      <aside class="page-aside">
+        <div class="aside-sticky">
+          <nav class="toc" aria-label="On this page" hidden>
+            <span class="toc-head">On this page</span>
+            <ol class="toc-list"></ol>
+          </nav>
+          <div class="aside-card">
+            <span class="eyebrow">Free estate scan</span>
+            <a class="btn btn-teal btn-sm" href="/dashboard/#/signup" data-cta="post_aside_signup">Sign up <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="cta-band">
+  <div class="abs scan-grid"></div>
+  <div class="wrap cta-inner cta-inner-solo">
+    <div class="cta-side">
+      <div class="cta-actions">
+        <a class="btn btn-teal btn-wrap" href="/dashboard/#/signup" data-cta="band_signup">Ready for a project quote? Begin your Estate Scan journey (typically a 1-hour process). <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/" data-cta="band_talk">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="wrap footer-sitemap">
+    <div class="footer-col">
+      <span class="footer-head">Platform</span>
+      <a class="footer-link" href="/platforms/">Supported platforms</a>
+      <a class="footer-link" href="/method/">How it works</a>
+      <a class="footer-link" href="/open-specifications/">Open specifications</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Services</span>
+      <a class="footer-link" href="/services/estate-assessment/">Estate assessment</a>
+      <a class="footer-link" href="/services/full-migration/">Full migration</a>
+      <a class="footer-link" href="/services/rationalization/">Rationalization</a>
+      <a class="footer-link" href="/services/engagement-models/">Engagement models</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Resources</span>
+      <a class="footer-link" href="/case-studies/">Case Studies</a>
+      <a class="footer-link" href="/insights/">Insights</a>
+      <a class="footer-link" href="/migration-guides/">Migration guides</a>
+      <a class="footer-link" href="/faqs/">FAQs</a>
+      <a class="footer-link footer-link-cta" href="/dashboard/#/signup">Sign up →</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Company</span>
+      <a class="footer-link" href="/about/">About us</a>
+      <a class="footer-link" href="/partners/">Partners</a>
+      <a class="footer-link" href="/contact/">Contact</a>
+      <a class="footer-link" href="/dashboard/#/signin">Sign in</a>
+    </div>
+  </div>
+  <div class="wrap footer-routes">
+    <span class="footer-head">Popular migrations</span>
+    <div class="footer-routes-links">
+      <a href="/domo-to-power-bi/">Domo to Power BI migration</a>
+      <a href="/tableau-to-power-bi/">Tableau to Power BI migration</a>
+      <a href="/migration-guides/qlik-to-power-bi/">Qlik to Power BI migration guide</a>
+      <a href="/migration-guides/looker-to-power-bi/">Looker to Power BI migration guide</a>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">BI<span>/</span>Migrations</div>
+  <div class="wrap footer-bar">
+    <a class="footer-brand" href="/" aria-label="BI Migrations home">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 72 72" aria-hidden="true"><polygon points="36,6 64,21 36,36 8,21" style="fill:var(--ink)"></polygon><polygon points="8,21 36,36 36,66 8,51" style="fill:var(--amber)"></polygon><polygon points="36,36 64,21 64,51 36,66" style="fill:var(--teal)"></polygon></svg>
+      <span class="wordmark">BI<i>/</i>Migrations</span>
+    </a>
+    <div class="footer-legal">
+      <a href="/security/">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://toolradar.com/tools/bi-migrations">BI Migrations on Toolradar</a>
+      <span>© 2026 BI Migrations, LLC</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+  <script src="/assets/js/main.js?v=1796818343" defer></script>
+  <script>
+    // Preview build only: forms are switched off, so say so instead of posting anywhere.
+    document.addEventListener('submit', function (e) {
+      if (!e.target.matches || !e.target.matches('form[data-contact-form]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var status = e.target.querySelector('.form-status');
+      if (status) { status.textContent = 'Forms are switched off in the preview. Nothing was sent.'; status.classList.add('is-error'); }
+    }, true);
+  </script>
+</body>
+</html>
